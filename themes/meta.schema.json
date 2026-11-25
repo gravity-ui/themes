@@ -49,7 +49,9 @@
           "modern",
           "high-readability",
           "corporate",
-          "minimal"
+          "minimal",
+          "colorful",
+          "pastel"
         ]
       },
       "maxItems": 3,

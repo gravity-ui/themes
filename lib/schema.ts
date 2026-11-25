@@ -8,9 +8,19 @@ export const THEME_TAGS = [
     'high-readability',
     'corporate',
     'minimal',
+    'colorful',
+    'pastel',
 ] as const;
 
 export type ThemeTag = (typeof THEME_TAGS)[number];
+
+export const SUBMISSION_THEME_TAGS = [
+    'corporate',
+    'high-contrast',
+    'minimal',
+    'colorful',
+    'pastel',
+] as const satisfies readonly ThemeTag[];
 
 export type ThemePreviewMode = 'light' | 'dark';
 
