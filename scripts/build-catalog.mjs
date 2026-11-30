@@ -3,7 +3,7 @@ import {copyFile, mkdir, readFile, readdir, rm, writeFile} from 'node:fs/promise
 import {createRequire} from 'node:module';
 import path from 'node:path';
 
-import {generateCSS, parseJSON} from '@gravity-ui/uikit-themer';
+import {DEFAULT_THEME, generateCSS, parseJSON} from '@gravity-ui/uikit-themer';
 
 const require = createRequire(import.meta.url);
 /** @type {typeof import('../lib/files')} */
@@ -32,6 +32,9 @@ const {validateThemePayload} = require('../dist/validation.js');
 
 const OUT_DIR = 'dist/catalog';
 const MODES = /** @type {const} */ (['light', 'dark']);
+const defaultColors = new Map(
+    Object.entries({...DEFAULT_THEME.utilityColors, ...DEFAULT_THEME.libraries?.illustrations}),
+);
 
 /** @type {ThemeMetadata[]} */
 const themes = [];
@@ -123,11 +126,24 @@ for (const expectedId of themeIds) {
         const payload = validateThemePayload(sourcePayload);
         addJson(getThemeMetadataPath(metadata.id), metadata);
         addJson(getThemePayloadPath(metadata.id), payload);
-        // The Themer imports JSON this way and exports CSS with these options, so the file equals its CSS export.
+        const theme = normalizeImportedTheme(parseJSON(payload), payload);
+        for (const [name, modes] of Object.entries({
+            ...theme.utilityColors,
+            ...theme.libraries?.illustrations,
+        })) {
+            for (const mode of MODES) {
+                const color = modes[mode];
+                const standard = defaultColors.get(name)?.[mode];
+                // Themer skips a distinct CSS reference if its current literal equals the default.
+                if (color.ref && color.ref !== standard?.ref && color.value === standard?.value) {
+                    color.value = color.ref;
+                }
+            }
+        }
         cssFiles.set(
             getThemeCssPath(metadata.id),
             generateCSS({
-                theme: normalizeImportedTheme(parseJSON(payload), payload),
+                theme,
                 ignoreDefaultValues: true,
                 forPreview: false,
                 libraries: ['illustrations'],
