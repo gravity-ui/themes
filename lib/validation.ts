@@ -162,7 +162,9 @@ function readThemeValue(key: string, value: unknown): ThemeValue | null {
     if (internalRef && ref !== undefined && ref !== internalRef) {
         return null;
     }
-    const leaf: ThemeValue = {value: itemValue};
+    const bareHex =
+        COLOR_KEY_RE.test(key) && /^(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(itemValue);
+    const leaf: ThemeValue = {value: bareHex ? `#${itemValue}` : itemValue};
     if (internalRef) {
         leaf.value = `var(${internalRef})`;
         leaf.ref = internalRef;
