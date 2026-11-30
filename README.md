@@ -111,7 +111,7 @@ After `npm ci`, run `npm run render:build`, install the pinned Chromium with `np
 | `SUBMISSION`        | Raw-deflate compressed UTF-8 JSON `{metadata, payload}`, encoded as base64 |
 | `JOB_ID`            | A 36-character lowercase hexadecimal/hyphen correlation id                 |
 | `USER_ID`           | A positive safe-integer GitHub account id                                  |
-| `THEME_HASH`        | SHA-256 of `JSON.stringify({metadata, payload})` after payload validation  |
+| `THEME_HASH`        | SHA-256 of the sender's serialized `{metadata, payload}` pair              |
 | `RENDERER_REVISION` | The full 40-character renderer commit SHA                                  |
 | `GITHUB_SHA`        | The same commit SHA                                                        |
 | `GITHUB_RUN_ID`     | The numeric run id                                                         |
@@ -165,7 +165,7 @@ Dispatch inputs are `job_id`, `revision`, `theme_hash`, `user_id` and `submissio
 
 The complete serialized workflow-dispatch input body must fit GitHub's 65,535-character limit. The decoded submission is bounded to 1 MiB and is never truncated. Oversize input must be rejected by the dispatcher before sending it. See [GitHub's workflow-dispatch limits](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch).
 
-The renderer validates metadata, rebuilds payloads from allowed fields and checks the canonical input hash before rendering. It blocks browser requests outside its loopback origin. The artifact named `theme-job:<id>` in the run title corresponds to an uploaded artifact named `theme-job-<id>`, retained for one day, with exactly one `result.json`. That file contains canonical input, numeric user/run ids, job id, revision, theme hash, both base64 PNGs and their SHA-256 hashes. Consumers must verify the trusted run identity/revision and the input correlation, PNG hashes and dimensions before using the result for repository writes. A matching title alone does not authenticate a run.
+The renderer verifies the hash of the submitted metadata and payload, validates both, and renders the normalized payload. It blocks browser requests outside its loopback origin. The artifact named `theme-job:<id>` in the run title corresponds to an uploaded artifact named `theme-job-<id>`, retained for one day, with exactly one `result.json`. That file contains the original hash-bound metadata and payload, numeric user/run ids, job id, revision, theme hash, both base64 PNGs and their SHA-256 hashes. Consumers must verify the trusted run identity/revision and the input correlation, PNG hashes and dimensions before using the result for repository writes. A matching title alone does not authenticate a run.
 
 ## Releases
 

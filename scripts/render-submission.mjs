@@ -24,16 +24,15 @@ if (
 if (!/^[1-9]\d*$/.test(USER_ID ?? '') || !Number.isSafeInteger(Number(USER_ID))) {
     throw new Error('Invalid user id');
 }
-const input = readSubmissionInput(process.env.SUBMISSION);
-validateThemeMetadata(input.metadata);
-const payload = validateThemePayload(input.payload);
-const hash = createHash('sha256')
-    .update(JSON.stringify({metadata: input.metadata, payload}))
-    .digest('hex');
+const {metadata, payload} = readSubmissionInput(process.env.SUBMISSION);
+// The sender signed this representation. Renderer normalization may change between versions.
+const input = {metadata, payload};
+const hash = createHash('sha256').update(JSON.stringify(input)).digest('hex');
 if (hash !== THEME_HASH) {
     throw new Error('CI input correlation mismatch');
 }
-const previews = await renderPreviews(payload);
+validateThemeMetadata(metadata);
+const previews = await renderPreviews(validateThemePayload(payload));
 /** @type {Record<import('../lib/schema').ThemePreviewMode, string>} */
 const files = {light: '', dark: ''};
 /** @type {Record<import('../lib/schema').ThemePreviewMode, string>} */
@@ -47,7 +46,7 @@ await writeFile(
     'output/result.json',
     JSON.stringify({
         userId: Number(USER_ID),
-        input: {metadata: input.metadata, payload},
+        input,
         jobId: JOB_ID,
         runId: Number(GITHUB_RUN_ID),
         revision: RENDERER_REVISION,
