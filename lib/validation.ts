@@ -128,7 +128,8 @@ function isValidLeaf(key: string, {value, ref}: ThemeValue) {
         return false;
     }
     if (COLOR_KEY_RE.test(key)) {
-        return isColorValue(value);
+        const internalRef = colorReference(value);
+        return internalRef ? ref === undefined || ref === internalRef : isColorValue(value);
     }
     if (key.startsWith(FONT_FAMILY_KEY_PREFIX)) {
         return isBuiltInFontStack(value, key.slice(FONT_FAMILY_KEY_PREFIX.length));
@@ -156,19 +157,8 @@ function readThemeValue(key: string, value: unknown): ThemeValue | null {
     ) {
         return null;
     }
-    // generateJSON preserves unresolved internal references in `value`. Convert
-    // only the library's private/utility reference grammar, never arbitrary CSS.
-    const internalRef = COLOR_KEY_RE.test(key) ? colorReference(itemValue) : undefined;
-    if (internalRef && ref !== undefined && ref !== internalRef) {
-        return null;
-    }
-    const leaf: ThemeValue = {
-        value: COLOR_KEY_RE.test(key) ? normalizeColorLiteral(itemValue) : itemValue,
-    };
-    if (internalRef) {
-        leaf.value = `var(${internalRef})`;
-        leaf.ref = internalRef;
-    } else if (ref !== undefined) {
+    const leaf: ThemeValue = {value: itemValue};
+    if (ref !== undefined) {
         leaf.ref = ref;
     }
     return isValidLeaf(key, leaf) ? leaf : null;
@@ -221,7 +211,7 @@ export function validateThemePayload(value: unknown): ThemePayload {
         }
         payload[key] = readThemeModeValue(key, record);
     }
-    const normalized = normalizeColorReferences(payload);
+    const normalized = normalizeThemePayload(payload);
     const brand = normalized['--g-color-base-brand'];
     const brandValues =
         brand && ('value' in brand ? [brand.value] : [brand.light.value, brand.dark.value]);
@@ -237,10 +227,12 @@ const MAX_COLOR_REFERENCE_DEPTH = 8;
 
 interface ResolvedColor {
     value: string;
+    ref?: string;
     depth: number;
 }
 
-function normalizeColorReferences(payload: ThemePayload): ThemePayload {
+/** Normalizes Themer JSON colors for import and export without applying submission rules. */
+export function normalizeThemePayload(payload: ThemePayload): ThemePayload {
     // Each key is resolved once per mode, so the whole payload takes linear time.
     const resolved: Record<ThemePreviewMode, Map<string, ResolvedColor>> = {
         light: new Map(),
@@ -250,6 +242,10 @@ function normalizeColorReferences(payload: ThemePayload): ThemePayload {
     const targetOf = (leaf: ThemeValue) => {
         if (COLOR_VAR_RE.test(leaf.value)) {
             return leaf.value.slice(4, -1);
+        }
+        const internalRef = colorReference(leaf.value);
+        if (internalRef) {
+            return internalRef;
         }
         // Partial exports can refer to an inherited color and carry its literal.
         return leaf.ref && COLOR_KEY_RE.test(leaf.ref) && Object.hasOwn(payload, leaf.ref)
@@ -270,7 +266,11 @@ function normalizeColorReferences(payload: ThemePayload): ThemePayload {
             throw new SubmissionValidationError(`missing color reference ${key}`);
         }
         const target = targetOf(leaf);
-        let result: ResolvedColor = {value: leaf.value, depth: 0};
+        let result: ResolvedColor = {
+            value: normalizeColorLiteral(leaf.value),
+            ref: leaf.ref,
+            depth: 0,
+        };
         if (target) {
             visiting.add(key);
             const targetColor = resolveColor(target, mode);
@@ -278,7 +278,7 @@ function normalizeColorReferences(payload: ThemePayload): ThemePayload {
             if (!targetColor.value) {
                 throw new SubmissionValidationError(`empty color reference ${target}`);
             }
-            result = {value: targetColor.value, depth: targetColor.depth + 1};
+            result = {value: targetColor.value, ref: target, depth: targetColor.depth + 1};
             if (result.depth > MAX_COLOR_REFERENCE_DEPTH) {
                 throw new SubmissionValidationError(
                     `color reference chain of ${key} is longer than ${MAX_COLOR_REFERENCE_DEPTH}`,
@@ -290,15 +290,11 @@ function normalizeColorReferences(payload: ThemePayload): ThemePayload {
     };
     const normalized = {...payload};
     for (const key of Object.keys(payload).filter((name) => COLOR_KEY_RE.test(name))) {
-        const entry = payload[key];
-        const normalize = (leaf: ThemeValue, mode: ThemePreviewMode): ThemeValue => {
-            const ref = targetOf(leaf);
-            return ref ? {value: resolveColor(key, mode).value, ref} : leaf;
+        const normalize = (mode: ThemePreviewMode): ThemeValue => {
+            const {value, ref} = resolveColor(key, mode);
+            return ref === undefined ? {value} : {value, ref};
         };
-        normalized[key] = {
-            light: normalize('value' in entry ? entry : entry.light, 'light'),
-            dark: normalize('value' in entry ? entry : entry.dark, 'dark'),
-        };
+        normalized[key] = {light: normalize('light'), dark: normalize('dark')};
     }
     return normalized;
 }

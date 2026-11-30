@@ -60,13 +60,15 @@ TypeScript consumers should use `moduleResolution: "node16"`, `"nodenext"` or `"
 
 A payload entry is either `{value: string, ref?: string}` or a per-mode object with both `light` and `dark` leaves. Narrow with `'value' in entry` before reading a common value. `validateThemePayload` rejects incomplete mode pairs, so a validated payload can be passed to the pinned Themer `parseJSON` as is.
 
+Editors can call `normalizeThemePayload` on Themer JSON before `parseJSON` or after `generateJSON`. It expands shared colors into both modes, prefixes bare hex colors and refreshes color literals from their references. Non-color entries, including custom font families, pass through. Use `validateThemePayload` for publication.
+
 ### Public entry points
 
 | Import                                  | Contents                                                                                       |
 | --------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `@gravity-ui/themes`                    | Catalog file paths, page size and file types                                                   |
 | `@gravity-ui/themes/schema`             | Metadata/payload types, tags, id generation and metadata validation                            |
-| `@gravity-ui/themes/validation`         | `buildThemeMetadata`, `validateThemePayload` and validation errors                             |
+| `@gravity-ui/themes/validation`         | `normalizeThemePayload`, `buildThemeMetadata`, `validateThemePayload` and validation errors    |
 | `@gravity-ui/themes/normalize-imported` | `normalizeImportedTheme`, which updates a parsed theme in place and returns it                 |
 | `@gravity-ui/themes/draft`              | Submission draft types, text cleanup and field validation                                      |
 | `@gravity-ui/themes/fonts`              | `DEFAULT_FONT_FAMILIES`, `BUILT_IN_FONTS` and `isBuiltInFontFamily`                            |
