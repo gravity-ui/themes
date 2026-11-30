@@ -46,6 +46,17 @@ jobs:
           git diff --no-renames --name-only -z HEAD^1 HEAD -- \
             ':(glob)themes/*.theme.json' ':(glob)themes/*.meta.json' \
             ':(glob)previews/*-light.png' ':(glob)previews/*-dark.png' > "$RUNNER_TEMP/preview-paths"
+          # A change to shared rendering inputs on either side affects the merged catalog.
+          for parent in HEAD^1 HEAD^2; do
+            git diff --name-only -z "$parent" HEAD -- renderer lib 'scripts/render-*.mjs' \
+              scripts/check-previews.mjs package.json package-lock.json npm-shrinkwrap.json \
+              .npmrc .nvmrc 'tsconfig*.json' .github/workflows/{ci,render-submission}.yml \
+              > "$RUNNER_TEMP/renderer-paths"
+            if test -s "$RUNNER_TEMP/renderer-paths"; then
+              git ls-files -z -- ':(glob)themes/*.theme.json' >> "$RUNNER_TEMP/preview-paths"
+              break
+            fi
+          done
           if test -s "$RUNNER_TEMP/preview-paths"; then echo 'changed=true' >> "$GITHUB_OUTPUT"; fi
       - name: Setup Node
         if: steps.themes.outputs.changed == 'true'
