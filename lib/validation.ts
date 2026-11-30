@@ -284,19 +284,10 @@ function normalizeColorReferences(payload: ThemePayload): ThemePayload {
             COLOR_VAR_RE.test(leaf.value)
                 ? {value: resolveColor(key, mode).value, ref: leaf.value.slice(4, -1)}
                 : leaf;
-        if ('value' in entry) {
-            if (COLOR_VAR_RE.test(entry.value)) {
-                normalized[key] = {
-                    light: normalize(entry, 'light'),
-                    dark: normalize(entry, 'dark'),
-                };
-            }
-        } else {
-            normalized[key] = {
-                light: normalize(entry.light, 'light'),
-                dark: normalize(entry.dark, 'dark'),
-            };
-        }
+        normalized[key] = {
+            light: normalize('value' in entry ? entry : entry.light, 'light'),
+            dark: normalize('value' in entry ? entry : entry.dark, 'dark'),
+        };
     }
     return normalized;
 }
