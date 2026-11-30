@@ -14,7 +14,7 @@ export interface CatalogListing {
 /** `catalog/manifest.json`: listing sizes; its size depends on the tag list only. */
 export interface CatalogManifest extends CatalogListing {
     formatVersion: typeof CATALOG_FORMAT_VERSION;
-    /** SHA-256 of every other catalog file, for cache-busting copies of the catalog. */
+    /** SHA-256 over the manifest fields (excluding hash itself) and every other catalog file. */
     hash: string;
     pageSize: number;
     tags: Record<ThemeTag, CatalogListing>;

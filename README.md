@@ -36,7 +36,7 @@ The catalog is a directory of small static files, `@gravity-ui/themes/catalog/*`
 | `previews/<id>-<mode>.png` | Light or dark preview PNG, 740 by 500 pixels                                       |
 | `css/<id>.css`             | The theme as UIKit CSS variables, the same as CSS export in the Themer             |
 
-Themes keep the order of their ids in every listing. The manifest `hash` covers every other file, so a copy of the directory can be served under an immutable, hash-named URL. The root entry point exports the paths above and their types; resolve the directory with `require.resolve('@gravity-ui/themes/catalog/manifest.json')` to copy it into your static assets.
+Themes keep the order of their ids in every listing. The manifest `hash` covers the manifest fields (excluding `hash` itself) and every other catalog file, so a copy of the directory can be served under an immutable, hash-named URL. The root entry point exports the paths above and their types; resolve the directory with `require.resolve('@gravity-ui/themes/catalog/manifest.json')` to copy it into your static assets.
 
 ```ts
 import {getCatalogPagePath, getThemePayloadPath, getThemePreviewPath} from '@gravity-ui/themes';
