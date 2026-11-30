@@ -12,7 +12,7 @@ import {
     parsePrivateColorCssVariable,
 } from '@gravity-ui/uikit-themer';
 
-import {colorReference} from './color-reference';
+import {colorReference, normalizeColorLiteral} from './color-reference';
 import type {ThemePayload} from './schema';
 
 // Keep JSON references in the grammar understood by the pinned Themer version.
@@ -38,14 +38,20 @@ const normalizeRef = (ref: unknown): string | undefined => {
     return undefined;
 };
 const normalizeColorOptions = (options: ColorOptions | undefined): ColorOptions | undefined =>
-    options ? {value: options.value, ref: normalizeRef(options.ref)} : options;
+    options
+        ? {value: normalizeColorLiteral(options.value), ref: normalizeRef(options.ref)}
+        : options;
 const isBlank = (options: ColorOptions | undefined) =>
     Boolean(options) && !options?.ref && !options?.value?.trim();
 
 export function normalizeImportedTheme(theme: GravityTheme, payload?: ThemePayload): GravityTheme {
-    for (const utilityColor of Object.values(theme.utilityColors)) {
-        utilityColor.light = normalizeColorOptions(utilityColor.light) ?? utilityColor.light;
-        utilityColor.dark = normalizeColorOptions(utilityColor.dark) ?? utilityColor.dark;
+    for (const color of [
+        ...Object.values(theme.utilityColors),
+        ...Object.values(theme.baseColors),
+        ...Object.values(theme.libraries?.illustrations ?? {}),
+    ]) {
+        color.light = normalizeColorOptions(color.light) ?? color.light;
+        color.dark = normalizeColorOptions(color.dark) ?? color.dark;
     }
     for (const mainTokenPrivates of Object.values(theme.privateColors)) {
         for (const variant of ['light', 'dark'] as const) {
@@ -62,10 +68,6 @@ export function normalizeImportedTheme(theme: GravityTheme, payload?: ThemePaylo
                 }
             }
         }
-    }
-    for (const baseColor of Object.values(theme.baseColors)) {
-        baseColor.light = normalizeColorOptions(baseColor.light) ?? baseColor.light;
-        baseColor.dark = normalizeColorOptions(baseColor.dark) ?? baseColor.dark;
     }
     for (const [group, settings] of Object.entries(theme.typography.groups)) {
         const variable = createTextCssVariable({
