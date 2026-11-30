@@ -23,7 +23,7 @@ export function validateSubmissionDraft(value: unknown): SubmissionFieldErrors {
     const name = cleanSubmissionText(draft.name);
     if (!name) {
         errors.name = 'required';
-    } else if (name.length > MAX_THEME_NAME_LENGTH) {
+    } else if (Array.from(name).length > MAX_THEME_NAME_LENGTH) {
         errors.name = 'too-long';
     } else if (!toThemeId(name)) {
         errors.name = 'invalid-name';
@@ -32,7 +32,7 @@ export function validateSubmissionDraft(value: unknown): SubmissionFieldErrors {
         const text = cleanSubmissionText(draft[field]);
         if (field === 'descriptionEn' && !text) {
             errors[field] = 'required';
-        } else if (text.length > MAX_DESCRIPTION_LENGTH) {
+        } else if (Array.from(text).length > MAX_DESCRIPTION_LENGTH) {
             errors[field] = 'too-long';
         }
     }

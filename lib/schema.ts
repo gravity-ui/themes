@@ -156,7 +156,7 @@ function validateDescription(id: string, value: unknown) {
                 `[${id}] description.${language} must be a non-empty string`,
             );
         }
-        if (text.length > MAX_DESCRIPTION_LENGTH) {
+        if (Array.from(text).length > MAX_DESCRIPTION_LENGTH) {
             throw new ThemeMetadataValidationError(
                 `[${id}] description.${language} must be at most ${MAX_DESCRIPTION_LENGTH} characters`,
             );
@@ -206,7 +206,7 @@ export function validateThemeMetadata(value: unknown): asserts value is ThemeMet
     if (typeof v.name !== 'string' || !v.name.trim()) {
         throw new ThemeMetadataValidationError(`[${id}] name must be a non-empty string`);
     }
-    if (v.name.length > MAX_THEME_NAME_LENGTH) {
+    if (Array.from(v.name).length > MAX_THEME_NAME_LENGTH) {
         throw new ThemeMetadataValidationError(
             `[${id}] name must be at most ${MAX_THEME_NAME_LENGTH} characters`,
         );
