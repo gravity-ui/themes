@@ -127,13 +127,13 @@ for (const expectedId of themeIds) {
         addJson(getThemeMetadataPath(metadata.id), metadata);
         addJson(getThemePayloadPath(metadata.id), payload);
         const theme = normalizeImportedTheme(parseJSON(payload), payload);
-        for (const [name, modes] of Object.entries({
+        for (const [token, modes] of Object.entries({
             ...theme.utilityColors,
             ...theme.libraries?.illustrations,
         })) {
             for (const mode of MODES) {
                 const color = modes[mode];
-                const standard = defaultColors.get(name)?.[mode];
+                const standard = defaultColors.get(token)?.[mode];
                 // Themer skips a distinct CSS reference if its current literal equals the default.
                 if (color.ref && color.ref !== standard?.ref && color.value === standard?.value) {
                     color.value = color.ref;
