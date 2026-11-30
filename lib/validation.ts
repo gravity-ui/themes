@@ -247,6 +247,15 @@ function normalizeColorReferences(payload: ThemePayload): ThemePayload {
         dark: new Map(),
     };
     const visiting = new Set<string>();
+    const targetOf = (leaf: ThemeValue) => {
+        if (COLOR_VAR_RE.test(leaf.value)) {
+            return leaf.value.slice(4, -1);
+        }
+        // Partial exports can refer to an inherited color and carry its literal.
+        return leaf.ref && COLOR_KEY_RE.test(leaf.ref) && Object.hasOwn(payload, leaf.ref)
+            ? leaf.ref
+            : undefined;
+    };
     const resolveColor = (key: string, mode: ThemePreviewMode): ResolvedColor => {
         const cached = resolved[mode].get(key);
         if (cached) {
@@ -260,7 +269,7 @@ function normalizeColorReferences(payload: ThemePayload): ThemePayload {
         if (!leaf || !COLOR_KEY_RE.test(key)) {
             throw new SubmissionValidationError(`missing color reference ${key}`);
         }
-        const target = COLOR_VAR_RE.test(leaf.value) ? leaf.value.slice(4, -1) : undefined;
+        const target = targetOf(leaf);
         let result: ResolvedColor = {value: leaf.value, depth: 0};
         if (target) {
             visiting.add(key);
@@ -282,10 +291,10 @@ function normalizeColorReferences(payload: ThemePayload): ThemePayload {
     const normalized = {...payload};
     for (const key of Object.keys(payload).filter((name) => COLOR_KEY_RE.test(name))) {
         const entry = payload[key];
-        const normalize = (leaf: ThemeValue, mode: ThemePreviewMode): ThemeValue =>
-            COLOR_VAR_RE.test(leaf.value)
-                ? {value: resolveColor(key, mode).value, ref: leaf.value.slice(4, -1)}
-                : leaf;
+        const normalize = (leaf: ThemeValue, mode: ThemePreviewMode): ThemeValue => {
+            const ref = targetOf(leaf);
+            return ref ? {value: resolveColor(key, mode).value, ref} : leaf;
+        };
         normalized[key] = {
             light: normalize('value' in entry ? entry : entry.light, 'light'),
             dark: normalize('value' in entry ? entry : entry.dark, 'dark'),
