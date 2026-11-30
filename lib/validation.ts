@@ -1,11 +1,6 @@
-import {
-    createPrivateColorCssVariable,
-    createUtilityColorCssVariable,
-    parseInternalPrivateColorReference,
-    parseInternalUtilityColorReference,
-} from '@gravity-ui/uikit-themer';
 import chroma from 'chroma-js';
 
+import {colorReference} from './color-reference';
 import {
     type SubmissionDraft,
     type SubmissionFieldErrors,
@@ -146,18 +141,6 @@ function isValidLeaf(key: string, {value, ref}: ThemeValue) {
         );
     }
     return PLAIN_VALUE_RE.test(value);
-}
-
-function colorReference(value: string): string | undefined {
-    const privateColor = parseInternalPrivateColorReference(value);
-    if (privateColor && /^[a-z][a-z0-9-]*$/.test(privateColor.mainColorToken)) {
-        return createPrivateColorCssVariable(
-            privateColor.mainColorToken,
-            privateColor.privateColorCode,
-        );
-    }
-    const utilityColor = parseInternalUtilityColorReference(value);
-    return utilityColor ? createUtilityColorCssVariable(utilityColor) : undefined;
 }
 
 function readThemeValue(key: string, value: unknown): ThemeValue | null {

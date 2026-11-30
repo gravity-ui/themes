@@ -12,12 +12,16 @@ import {
     parsePrivateColorCssVariable,
 } from '@gravity-ui/uikit-themer';
 
+import {colorReference} from './color-reference';
 import type {ThemePayload} from './schema';
 
 // Keep JSON references in the grammar understood by the pinned Themer version.
 const normalizeRef = (ref: unknown): string | undefined => {
     if (typeof ref !== 'string' || !ref) {
         return undefined;
+    }
+    if (colorReference(ref)) {
+        return ref;
     }
     if (isPrivateColorCssVariable(ref)) {
         try {
