@@ -70,10 +70,23 @@ const assertCanonicalFile = (subject, text, expected, formatter) => {
 
 const names = new Map();
 // Listings follow the order of ids; sorting file names would put `a-b.meta.json` before `a.meta.json`.
-const themeIds = (await readdir('themes'))
-    .filter((name) => name.endsWith('.meta.json'))
-    .map((name) => name.slice(0, -'.meta.json'.length))
-    .sort();
+const sourceFiles = new Set(await readdir('themes'));
+const themeIds = [];
+for (const name of sourceFiles) {
+    if (name.endsWith('.theme.json')) {
+        const id = name.slice(0, -'.theme.json'.length);
+        if (!sourceFiles.has(`${id}.meta.json`)) {
+            throw new Error(`Missing themes/${id}.meta.json for themes/${name}`);
+        }
+        themeIds.push(id);
+    } else if (name.endsWith('.meta.json')) {
+        const id = name.slice(0, -'.meta.json'.length);
+        if (!sourceFiles.has(`${id}.theme.json`)) {
+            throw new Error(`Missing themes/${id}.theme.json for themes/${name}`);
+        }
+    }
+}
+themeIds.sort();
 for (const expectedId of themeIds) {
     const file = `${expectedId}.meta.json`;
     try {
