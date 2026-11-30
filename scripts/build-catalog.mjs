@@ -168,7 +168,13 @@ const tags = Object.fromEntries(
 );
 
 // One hash over every file lets consumers serve a catalog copy under an immutable URL.
-const hash = createHash('sha256');
+const manifest = {
+    formatVersion: CATALOG_FORMAT_VERSION,
+    pageSize: CATALOG_PAGE_SIZE,
+    ...listing,
+    tags,
+};
+const hash = createHash('sha256').update(JSON.stringify(manifest));
 for (const file of [...jsonFiles.keys(), ...cssFiles.keys(), ...previewFiles.keys()].sort()) {
     const source = previewFiles.get(file);
     const content = source
@@ -176,13 +182,7 @@ for (const file of [...jsonFiles.keys(), ...cssFiles.keys(), ...previewFiles.key
         : (jsonFiles.get(file) ?? cssFiles.get(file) ?? '');
     hash.update(`${file}\0${content.length}\0`).update(content);
 }
-addJson(CATALOG_MANIFEST_PATH, {
-    formatVersion: CATALOG_FORMAT_VERSION,
-    hash: hash.digest('hex'),
-    pageSize: CATALOG_PAGE_SIZE,
-    ...listing,
-    tags,
-});
+addJson(CATALOG_MANIFEST_PATH, {...manifest, hash: hash.digest('hex')});
 
 await rm(OUT_DIR, {recursive: true, force: true});
 /**
