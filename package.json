@@ -11,6 +11,7 @@
     "licenses"
   ],
   "scripts": {
+    "prebuild": "node -e \"require('node:fs').rmSync('dist', {recursive: true, force: true})\"",
     "build": "tsc && node scripts/build-catalog.mjs",
     "render:build": "next build renderer",
     "render:start": "next start renderer -p 3010",
