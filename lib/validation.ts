@@ -19,6 +19,8 @@ import {
     validateThemeMetadata,
 } from './schema';
 
+import stockColors from './.generated/uikit-colors.json';
+
 // Shared validation for catalog entries and submitted themes.
 
 export class SubmissionValidationError extends Error {
@@ -224,6 +226,7 @@ export function validateThemePayload(value: unknown): ThemePayload {
 // Themer chains color references two or three links deep; longer chains are
 // rejected so that resolution stays cheap for any submitted payload.
 const MAX_COLOR_REFERENCE_DEPTH = 8;
+const uikitColors: Record<ThemePreviewMode, Record<string, string>> = stockColors;
 
 interface ResolvedColor {
     value: string;
@@ -239,19 +242,6 @@ export function normalizeThemePayload(payload: ThemePayload): ThemePayload {
         dark: new Map(),
     };
     const visiting = new Set<string>();
-    const targetOf = (leaf: ThemeValue) => {
-        if (COLOR_VAR_RE.test(leaf.value)) {
-            return leaf.value.slice(4, -1);
-        }
-        const internalRef = colorReference(leaf.value);
-        if (internalRef) {
-            return internalRef;
-        }
-        // Partial exports can refer to an inherited color and carry its literal.
-        return leaf.ref && COLOR_KEY_RE.test(leaf.ref) && Object.hasOwn(payload, leaf.ref)
-            ? leaf.ref
-            : undefined;
-    };
     const resolveColor = (key: string, mode: ThemePreviewMode): ResolvedColor => {
         const cached = resolved[mode].get(key);
         if (cached) {
@@ -260,18 +250,25 @@ export function normalizeThemePayload(payload: ThemePayload): ThemePayload {
         if (visiting.has(key)) {
             throw new SubmissionValidationError(`circular color reference ${key}`);
         }
-        const entry = payload[key];
-        const leaf = entry && ('value' in entry ? entry : entry[mode]);
-        if (!leaf || !COLOR_KEY_RE.test(key)) {
+        const entry = payload[key] ?? {value: uikitColors[mode][key]};
+        const leaf = 'value' in entry ? entry : entry[mode];
+        if (leaf?.value === undefined || !COLOR_KEY_RE.test(key)) {
             throw new SubmissionValidationError(`missing color reference ${key}`);
         }
-        const target = targetOf(leaf);
+        const valueRef = COLOR_VAR_RE.test(leaf.value)
+            ? leaf.value.slice(4, -1)
+            : colorReference(leaf.value);
+        const target = valueRef ?? leaf.ref;
         let result: ResolvedColor = {
             value: normalizeColorLiteral(leaf.value),
             ref: leaf.ref,
             depth: 0,
         };
-        if (target) {
+        // An editor can carry a literal alongside an external palette reference.
+        if (
+            target &&
+            (valueRef || Object.hasOwn(payload, target) || Object.hasOwn(uikitColors[mode], target))
+        ) {
             visiting.add(key);
             const targetColor = resolveColor(target, mode);
             visiting.delete(key);

@@ -49,7 +49,7 @@ jobs:
           # A change to shared rendering inputs on either side affects the merged catalog.
           for parent in HEAD^1 HEAD^2; do
             git diff --name-only -z "$parent" HEAD -- renderer lib 'scripts/render-*.mjs' \
-              scripts/check-previews.mjs package.json package-lock.json npm-shrinkwrap.json \
+              scripts/check-previews.mjs scripts/build-uikit-colors.mjs package.json package-lock.json npm-shrinkwrap.json \
               .npmrc .nvmrc 'tsconfig*.json' .github/workflows/{ci,render-submission}.yml \
               > "$RUNNER_TEMP/renderer-paths"
             if test -s "$RUNNER_TEMP/renderer-paths"; then
@@ -67,7 +67,7 @@ jobs:
         if: steps.themes.outputs.changed == 'true'
         run: |
           npm ci --ignore-scripts
-          ./node_modules/.bin/tsc
+          npm run build:lib
           npm run render:build
           ./node_modules/.bin/playwright install --only-shell chromium
       - name: Compare saved previews with the renderer

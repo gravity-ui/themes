@@ -9,3 +9,4 @@ CHANGELOG.md
 themes/*.theme.json
 themes/*.meta.json
 licenses
+lib/.generated/
