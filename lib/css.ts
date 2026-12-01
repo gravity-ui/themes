@@ -1,6 +1,5 @@
 import {
     DEFAULT_THEME,
-    type ThemizedColorOptions,
     generateJSON,
     generateCSS as generateThemerCSS,
 } from '@gravity-ui/uikit-themer';
@@ -10,23 +9,14 @@ import type {ThemePayload} from './schema';
 
 import uikitColors from './.generated/uikit-colors.json';
 
-function preserveReferences<K extends string>(
-    colors: Record<K, ThemizedColorOptions>,
-    defaults?: Record<K, ThemizedColorOptions>,
-) {
-    const result = {...colors};
-    for (const token of Object.keys(colors) as K[]) {
-        for (const mode of ['light', 'dark'] as const) {
-            const color = colors[token][mode];
-            const standard = defaults?.[token]?.[mode];
-            // Themer prunes by literal even when the reference points to a different palette.
-            if (color.ref && color.ref !== standard?.ref && color.value === standard?.value) {
-                result[token] = {...result[token], [mode]: {...color, value: color.ref}};
-            }
-        }
-    }
-    return result;
-}
+const defaultDeclarations = new Map<string, Map<string, string>>();
+parse(generateThemerCSS({theme: DEFAULT_THEME, libraries: ['illustrations']})).walkRules((rule) => {
+    const declarations = new Map<string, string>();
+    rule.walkDecls(({prop, value}) => {
+        declarations.set(prop, value);
+    });
+    defaultDeclarations.set(rule.selector, declarations);
+});
 
 type CSSOptions = Parameters<typeof generateThemerCSS>[0];
 
@@ -34,6 +24,15 @@ type CSSOptions = Parameters<typeof generateThemerCSS>[0];
 // The catalog supplies its validated payload. The editor can retain references to external colors.
 function completeCss(css: string, options: CSSOptions, validatedPayload?: ThemePayload) {
     const sheet = parse(css);
+    // Compare emitted values so a literal, a reference and an edited shade remain distinct.
+    sheet.walkRules((rule) => {
+        const defaults = defaultDeclarations.get(rule.selector);
+        rule.walkDecls((decl) => {
+            if (decl.value === defaults?.get(decl.prop)) {
+                decl.remove();
+            }
+        });
+    });
     let payload = validatedPayload;
     const getPayload = () => {
         payload ??= generateJSON(options);
@@ -71,24 +70,6 @@ export function generateCSS(options: CSSOptions, validatedPayload?: ThemePayload
     if (!options.ignoreDefaultValues) {
         return generateThemerCSS(options);
     }
-    const {theme} = options;
-    const illustrations = theme.libraries?.illustrations;
-    const css = generateThemerCSS({
-        ...options,
-        theme: {
-            ...theme,
-            utilityColors: preserveReferences(theme.utilityColors, DEFAULT_THEME.utilityColors),
-            libraries:
-                illustrations && options.libraries?.includes('illustrations')
-                    ? {
-                          ...theme.libraries,
-                          illustrations: preserveReferences(
-                              illustrations,
-                              DEFAULT_THEME.libraries?.illustrations,
-                          ),
-                      }
-                    : theme.libraries,
-        },
-    });
+    const css = generateThemerCSS({...options, ignoreDefaultValues: false});
     return completeCss(css, options, validatedPayload);
 }
