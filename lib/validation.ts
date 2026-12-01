@@ -253,6 +253,15 @@ function isMissingDraftShade(payload: ThemePayload, key: string, mode: ThemePrev
     );
 }
 
+function getColorLeaf(payload: ThemePayload, key: string, mode: ThemePreviewMode) {
+    const entry = payload[key];
+    const stock = uikitColors[mode][key];
+    if (!entry || (stock && isMissingDraftShade(payload, key, mode))) {
+        return {value: stock};
+    }
+    return 'value' in entry ? entry : entry[mode];
+}
+
 function resolveThemeColors(payload: ThemePayload, requireTargets: boolean): ThemePayload {
     // Each key is resolved once per mode, so the whole payload takes linear time.
     const resolved: Record<ThemePreviewMode, Map<string, ResolvedColor>> = {
@@ -268,8 +277,7 @@ function resolveThemeColors(payload: ThemePayload, requireTargets: boolean): The
         if (visiting.has(key)) {
             throw new SubmissionValidationError(`circular color reference ${key}`);
         }
-        const entry = payload[key] ?? {value: uikitColors[mode][key]};
-        const leaf = 'value' in entry ? entry : entry[mode];
+        const leaf = getColorLeaf(payload, key, mode);
         if (leaf?.value === undefined || !COLOR_KEY_RE.test(key)) {
             throw new SubmissionValidationError(`missing color reference ${key}`);
         }
@@ -310,6 +318,9 @@ function resolveThemeColors(payload: ThemePayload, requireTargets: boolean): The
     const normalized = {...payload};
     for (const key of Object.keys(payload).filter((name) => COLOR_KEY_RE.test(name))) {
         const normalize = (mode: ThemePreviewMode): ThemeValue => {
+            if (isMissingDraftShade(payload, key, mode)) {
+                return {value: ''};
+            }
             const {value, ref} = resolveColor(key, mode);
             return ref === undefined ? {value} : {value, ref};
         };
