@@ -1,3 +1,4 @@
+import {isPrivateColorCssVariable} from '@gravity-ui/uikit-themer';
 import chroma from 'chroma-js';
 
 import {colorReference, normalizeColorLiteral} from './color-reference';
@@ -239,6 +240,19 @@ export function normalizeThemePayload(payload: ThemePayload): ThemePayload {
     return resolveThemeColors(payload, false);
 }
 
+// generateJSON fills the missing variant of a one-sided private shade with an empty value.
+function isMissingDraftShade(payload: ThemePayload, key: string, mode: ThemePreviewMode) {
+    const entry = payload[key];
+    return (
+        isPrivateColorCssVariable(key) &&
+        entry &&
+        !('value' in entry) &&
+        entry[mode].value === '' &&
+        !entry[mode].ref &&
+        Boolean(entry[mode === 'light' ? 'dark' : 'light'].value)
+    );
+}
+
 function resolveThemeColors(payload: ThemePayload, requireTargets: boolean): ThemePayload {
     // Each key is resolved once per mode, so the whole payload takes linear time.
     const resolved: Record<ThemePreviewMode, Map<string, ResolvedColor>> = {
@@ -273,7 +287,8 @@ function resolveThemeColors(payload: ThemePayload, requireTargets: boolean): The
             target &&
             (requireTargets ||
                 valueRef ||
-                Object.hasOwn(payload, target) ||
+                (Object.hasOwn(payload, target) &&
+                    (!leaf.value || !isMissingDraftShade(payload, target, mode))) ||
                 Object.hasOwn(uikitColors[mode], target))
         ) {
             visiting.add(key);
