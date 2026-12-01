@@ -284,10 +284,11 @@ function resolveThemeColors(payload: ThemePayload, requireTargets: boolean): The
         const valueRef = COLOR_VAR_RE.test(leaf.value)
             ? leaf.value.slice(4, -1)
             : colorReference(leaf.value);
-        const target = valueRef ?? leaf.ref;
+        const ref = leaf.ref && (colorReference(leaf.ref) ?? leaf.ref);
+        const target = valueRef ?? ref;
         let result: ResolvedColor = {
             value: normalizeColorLiteral(leaf.value),
-            ref: leaf.ref,
+            ref,
             depth: 0,
         };
         // An editor can carry a literal alongside an external palette reference.
