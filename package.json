@@ -12,7 +12,7 @@
   ],
   "scripts": {
     "prebuild": "node -e \"require('node:fs').rmSync('dist', {recursive: true, force: true})\"",
-    "build:lib": "node scripts/build-uikit-colors.mjs && tsc",
+    "build:lib": "node scripts/build-uikit-colors.mjs && node scripts/build-themer-types.mjs && tsc",
     "build": "npm run build:lib && node scripts/build-catalog.mjs",
     "render:build": "next build renderer",
     "render:start": "next start renderer -p 3010",

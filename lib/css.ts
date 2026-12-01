@@ -6,6 +6,7 @@ import {
 import {parse} from 'postcss';
 
 import type {ThemePayload} from './schema';
+import type {GenerateOptions as CSSOptions} from './themer-types/types';
 
 import uikitColors from './.generated/uikit-colors.json';
 
@@ -17,8 +18,6 @@ parse(generateThemerCSS({theme: DEFAULT_THEME, libraries: ['illustrations']})).w
     });
     defaultDeclarations.set(rule.selector, declarations);
 });
-
-type CSSOptions = Parameters<typeof generateThemerCSS>[0];
 
 // Include referenced shades that Themer prunes as defaults but UIKit does not define.
 // The catalog supplies its validated payload. The editor can retain references to external colors.
