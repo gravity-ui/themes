@@ -60,7 +60,7 @@ TypeScript consumers should use `moduleResolution: "node16"`, `"nodenext"` or `"
 
 A payload entry is either `{value: string, ref?: string}` or a per-mode object with both `light` and `dark` leaves. Narrow with `'value' in entry` before reading a common value. `validateThemePayload` rejects incomplete mode pairs, so a validated payload can be passed to the pinned Themer `parseJSON` as is.
 
-Editors can call `normalizeThemePayload` on Themer JSON before `parseJSON` or after `generateJSON`. It expands shared colors into both modes, prefixes bare hex colors and refreshes color literals from their references. Missing color definitions inherit from the pinned UIKit stylesheet for the same mode. A supplied palette override also applies when an inherited utility references it. Non-color entries, including custom font families, pass through. Use `validateThemePayload` for publication.
+Editors can call `normalizeThemePayload` on Themer JSON before `parseJSON` or after `generateJSON`. It expands shared colors into both modes, prefixes bare hex colors and refreshes color literals from their references. Missing color definitions inherit from the pinned UIKit stylesheet for the same mode. A supplied palette override also applies when an inherited utility references it. Non-color entries, including custom font families, pass through. A partial editor export can keep a literal and a reference to an external palette. For publication, `validateThemePayload` requires each color reference to resolve in both modes from the theme or UIKit.
 
 ### Public entry points
 

@@ -213,7 +213,7 @@ export function validateThemePayload(value: unknown): ThemePayload {
         }
         payload[key] = readThemeModeValue(key, record);
     }
-    const normalized = normalizeThemePayload(payload);
+    const normalized = resolveThemeColors(payload, true);
     const brand = normalized['--g-color-base-brand'];
     const brandValues =
         brand && ('value' in brand ? [brand.value] : [brand.light.value, brand.dark.value]);
@@ -236,6 +236,10 @@ interface ResolvedColor {
 
 /** Normalizes Themer JSON colors for import and export without applying submission rules. */
 export function normalizeThemePayload(payload: ThemePayload): ThemePayload {
+    return resolveThemeColors(payload, false);
+}
+
+function resolveThemeColors(payload: ThemePayload, requireTargets: boolean): ThemePayload {
     // Each key is resolved once per mode, so the whole payload takes linear time.
     const resolved: Record<ThemePreviewMode, Map<string, ResolvedColor>> = {
         light: new Map(),
@@ -267,7 +271,10 @@ export function normalizeThemePayload(payload: ThemePayload): ThemePayload {
         // An editor can carry a literal alongside an external palette reference.
         if (
             target &&
-            (valueRef || Object.hasOwn(payload, target) || Object.hasOwn(uikitColors[mode], target))
+            (requireTargets ||
+                valueRef ||
+                Object.hasOwn(payload, target) ||
+                Object.hasOwn(uikitColors[mode], target))
         ) {
             visiting.add(key);
             const targetColor = resolveColor(target, mode);
