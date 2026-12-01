@@ -7,7 +7,6 @@ import {parseJSON} from '@gravity-ui/uikit-themer';
 import postcss from 'postcss';
 
 const require = createRequire(import.meta.url);
-/** @type {Record<'light' | 'dark', Record<string, string>>} */
 /** @type {typeof import('../lib/css')} */
 const {generateCSS} = require('../dist/css.js');
 /** @type {typeof import('../lib/files')} */
@@ -31,6 +30,7 @@ const {THEME_TAGS, validateThemeMetadata} = require('../dist/schema.js');
 /** @type {typeof import('../lib/validation')} */
 const {validateThemePayload} = require('../dist/validation.js');
 
+/** @type {Record<'light' | 'dark', Record<string, string>>} */
 const uikitColors = require('../dist/.generated/uikit-colors.json');
 
 /** @typedef {import('../lib/schema').ThemeMetadata} ThemeMetadata */
