@@ -98,6 +98,10 @@
       "default": "./dist/files.js"
     },
     "./catalog/*": "./dist/catalog/*",
+    "./css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/css.js"
+    },
     "./css/*": "./dist/catalog/css/*"
   }
 }

@@ -74,6 +74,7 @@ Editors can call `normalizeThemePayload` on Themer JSON before `parseJSON` or af
 | `@gravity-ui/themes/fonts`              | `DEFAULT_FONT_FAMILIES`, `BUILT_IN_FONTS` and `isBuiltInFontFamily`                            |
 | `@gravity-ui/themes/files`              | `formatThemeMetadataFile` and `formatThemePayloadFile`, the canonical text of `themes/*` files |
 | `@gravity-ui/themes/catalog/*`          | Catalog files described above                                                                  |
+| `@gravity-ui/themes/css`                | `generateCSS` with Themer options, preserving alternate color references in compact exports    |
 | `@gravity-ui/themes/css/*`              | `<id>.css`, the theme as UIKit CSS variables                                                   |
 
 Use these entry points instead of importing implementation files from `dist/`.

@@ -3,9 +3,11 @@ import {copyFile, mkdir, readFile, readdir, rm, writeFile} from 'node:fs/promise
 import {createRequire} from 'node:module';
 import path from 'node:path';
 
-import {DEFAULT_THEME, generateCSS, parseJSON} from '@gravity-ui/uikit-themer';
+import {parseJSON} from '@gravity-ui/uikit-themer';
 
 const require = createRequire(import.meta.url);
+/** @type {typeof import('../lib/css')} */
+const {generateCSS} = require('../dist/css.js');
 /** @type {typeof import('../lib/files')} */
 const {formatThemeMetadataFile, formatThemePayloadFile} = require('../dist/files.js');
 /** @type {typeof import('../lib/index')} */
@@ -32,10 +34,6 @@ const {validateThemePayload} = require('../dist/validation.js');
 
 const OUT_DIR = 'dist/catalog';
 const MODES = /** @type {const} */ (['light', 'dark']);
-const defaultColors = new Map(
-    Object.entries({...DEFAULT_THEME.utilityColors, ...DEFAULT_THEME.libraries?.illustrations}),
-);
-
 /** @type {ThemeMetadata[]} */
 const themes = [];
 /** Catalog path to serialized JSON. */
@@ -127,19 +125,6 @@ for (const expectedId of themeIds) {
         addJson(getThemeMetadataPath(metadata.id), metadata);
         addJson(getThemePayloadPath(metadata.id), payload);
         const theme = normalizeImportedTheme(parseJSON(payload), payload);
-        for (const [token, modes] of Object.entries({
-            ...theme.utilityColors,
-            ...theme.libraries?.illustrations,
-        })) {
-            for (const mode of MODES) {
-                const color = modes[mode];
-                const standard = defaultColors.get(token)?.[mode];
-                // Themer skips a distinct CSS reference if its current literal equals the default.
-                if (color.ref && color.ref !== standard?.ref && color.value === standard?.value) {
-                    color.value = color.ref;
-                }
-            }
-        }
         cssFiles.set(
             getThemeCssPath(metadata.id),
             generateCSS({
