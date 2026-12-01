@@ -4,7 +4,6 @@ import {createRequire} from 'node:module';
 import path from 'node:path';
 
 import {parseJSON} from '@gravity-ui/uikit-themer';
-import postcss from 'postcss';
 
 const require = createRequire(import.meta.url);
 /** @type {typeof import('../lib/css')} */
@@ -29,9 +28,6 @@ const {normalizeImportedTheme} = require('../dist/normalize-imported.js');
 const {THEME_TAGS, validateThemeMetadata} = require('../dist/schema.js');
 /** @type {typeof import('../lib/validation')} */
 const {validateThemePayload} = require('../dist/validation.js');
-
-/** @type {Record<'light' | 'dark', Record<string, string>>} */
-const uikitColors = require('../dist/.generated/uikit-colors.json');
 
 /** @typedef {import('../lib/schema').ThemeMetadata} ThemeMetadata */
 /** @typedef {import('../lib/schema').ThemeTag} ThemeTag */
@@ -72,42 +68,6 @@ const assertCanonicalFile = (subject, text, expected, formatter) => {
         );
     }
 };
-
-/**
- * A standalone export also needs referenced shades that Themer prunes as defaults
- * although UIKit does not declare them in this mode.
- * @param {string} css
- * @param {import('../lib/schema').ThemePayload} payload
- * @returns {string}
- */
-function completeCatalogCss(css, payload) {
-    const sheet = postcss.parse(css);
-    for (const mode of MODES) {
-        sheet.walkRules(`.g-root_theme_${mode}`, (rule) => {
-            const declared = new Set(Object.keys(uikitColors[mode]));
-            const references = new Set();
-            rule.walkDecls((decl) => {
-                declared.add(decl.prop);
-                const ref = /^var\((--(?:g|gil)-color-[a-z0-9-]+)\)$/.exec(decl.value);
-                if (ref) {
-                    references.add(ref[1]);
-                }
-            });
-            for (const ref of references) {
-                if (declared.has(ref)) {
-                    continue;
-                }
-                const entry = payload[ref];
-                const value = entry && ('value' in entry ? entry : entry[mode]).value;
-                if (!value) {
-                    throw new Error(`missing ${mode} CSS color reference ${ref}`);
-                }
-                rule.append({prop: ref, value});
-            }
-        });
-    }
-    return sheet.toString();
-}
 
 const names = new Map();
 // Listings follow the order of ids; sorting file names would put `a-b.meta.json` before `a.meta.json`.
@@ -165,13 +125,11 @@ for (const expectedId of themeIds) {
         addJson(getThemeMetadataPath(metadata.id), metadata);
         addJson(getThemePayloadPath(metadata.id), payload);
         const theme = normalizeImportedTheme(parseJSON(payload), payload);
-        const css = generateCSS({
-            theme,
-            ignoreDefaultValues: true,
-            forPreview: false,
-            libraries: ['illustrations'],
-        });
-        cssFiles.set(getThemeCssPath(metadata.id), completeCatalogCss(css, payload));
+        const css = generateCSS(
+            {theme, ignoreDefaultValues: true, forPreview: false, libraries: ['illustrations']},
+            payload,
+        );
+        cssFiles.set(getThemeCssPath(metadata.id), css);
         for (const mode of MODES) {
             previewFiles.set(
                 getThemePreviewPath(metadata.id, mode),
