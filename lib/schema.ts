@@ -55,7 +55,8 @@ export type ThemeModeValue = Record<ThemePreviewMode, ThemeValue>;
 /** CSS-variable values stored as common values or light/dark pairs in the Themer JSON format. */
 export type ThemePayload = Record<string, ThemeValue | ThemeModeValue>;
 
-const KEBAB_CASE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const HEX_COLOR = /^#[0-9A-Fa-f]{6}$/;
+export const KEBAB_CASE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 // Russian letters for theme ids; anything else outside a-z0-9 becomes a separator.
 const CYRILLIC_TO_LATIN: Record<string, string> = {
@@ -119,13 +120,8 @@ function assertKnownKeys(id: string, label: string, value: object, allowed: read
     }
 }
 
-function isHttpsUrl(value: string) {
-    try {
-        return new URL(value).protocol === 'https:';
-    } catch {
-        return false;
-    }
-}
+export const GITHUB_PROFILE =
+    /^https:\/\/github\.com\/[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/;
 
 function validateAuthor(id: string, value: unknown) {
     if (!value || typeof value !== 'object') {
@@ -136,9 +132,12 @@ function validateAuthor(id: string, value: unknown) {
     if (typeof author.name !== 'string' || !author.name.trim()) {
         throw new ThemeMetadataValidationError(`[${id}] author.name must be a non-empty string`);
     }
-    if (author.url !== undefined && (typeof author.url !== 'string' || !isHttpsUrl(author.url))) {
+    if (
+        author.url !== undefined &&
+        (typeof author.url !== 'string' || !GITHUB_PROFILE.test(author.url))
+    ) {
         throw new ThemeMetadataValidationError(
-            `[${id}] author.url must be an https URL when present`,
+            `[${id}] author.url must be a GitHub profile URL when present`,
         );
     }
 }
@@ -183,6 +182,8 @@ function validateTags(id: string, value: unknown) {
     }
 }
 
+const METADATA_KEYS = ['id', 'name', 'author', 'description', 'tags', 'brandColor'] as const;
+
 export function validateThemeMetadata(value: unknown): asserts value is ThemeMetadata {
     if (!value || typeof value !== 'object') {
         throw new ThemeMetadataValidationError('value is not an object');
@@ -194,14 +195,7 @@ export function validateThemeMetadata(value: unknown): asserts value is ThemeMet
     }
     const id = v.id;
 
-    assertKnownKeys(id, 'metadata', v, [
-        'id',
-        'name',
-        'author',
-        'description',
-        'tags',
-        'brandColor',
-    ]);
+    assertKnownKeys(id, 'metadata', v, METADATA_KEYS);
 
     if (typeof v.name !== 'string' || !v.name.trim()) {
         throw new ThemeMetadataValidationError(`[${id}] name must be a non-empty string`);
@@ -223,7 +217,82 @@ export function validateThemeMetadata(value: unknown): asserts value is ThemeMet
     validateDescription(id, v.description);
     validateTags(id, v.tags);
 
-    if (typeof v.brandColor !== 'string' || !/^#[0-9A-Fa-f]{6}$/.test(v.brandColor)) {
+    if (typeof v.brandColor !== 'string' || !HEX_COLOR.test(v.brandColor)) {
         throw new ThemeMetadataValidationError(`[${id}] brandColor must be a #RRGGBB hex string`);
     }
 }
+
+// Editor hint. Cross-field constraints are checked when building the catalog.
+export const metadataSchema = {
+    $schema: 'http://json-schema.org/draft-07/schema#',
+    title: 'ThemeMetadata',
+    description:
+        'Metadata for a Theme Gallery entry. Pairs with a same-id <id>.theme.json payload file.',
+    type: 'object',
+    required: METADATA_KEYS,
+    additionalProperties: false,
+    properties: {
+        $schema: {
+            type: 'string',
+        },
+        id: {
+            type: 'string',
+            pattern: KEBAB_CASE.source,
+            description:
+                'Kebab-case identifier derived from the name by toThemeId. Must match the file name without the .meta.json suffix.',
+        },
+        name: {
+            type: 'string',
+            minLength: 1,
+            maxLength: MAX_THEME_NAME_LENGTH,
+            description: 'Display name. Not localized (brand names stay original).',
+        },
+        author: {
+            type: 'object',
+            required: ['name'],
+            additionalProperties: false,
+            properties: {
+                name: {
+                    type: 'string',
+                    minLength: 1,
+                },
+                url: {
+                    type: 'string',
+                    pattern: GITHUB_PROFILE.source,
+                },
+            },
+        },
+        description: {
+            type: 'object',
+            required: ['en', 'ru'],
+            additionalProperties: false,
+            properties: {
+                en: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: MAX_DESCRIPTION_LENGTH,
+                },
+                ru: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: MAX_DESCRIPTION_LENGTH,
+                },
+            },
+        },
+        tags: {
+            type: 'array',
+            items: {
+                type: 'string',
+                enum: THEME_TAGS,
+            },
+            maxItems: MAX_TAGS,
+            uniqueItems: true,
+        },
+        brandColor: {
+            type: 'string',
+            pattern: HEX_COLOR.source,
+            description:
+                'Light theme brand color, verified against the payload by the catalog build.',
+        },
+    },
+};

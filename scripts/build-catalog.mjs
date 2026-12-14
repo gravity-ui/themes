@@ -25,12 +25,20 @@ const {
 /** @type {typeof import('../lib/normalize-imported')} */
 const {normalizeImportedTheme} = require('../dist/normalize-imported.js');
 /** @type {typeof import('../lib/schema')} */
-const {THEME_TAGS, validateThemeMetadata} = require('../dist/schema.js');
+const {THEME_TAGS, validateThemeMetadata, metadataSchema} = require('../dist/schema.js');
 /** @type {typeof import('../lib/validation')} */
-const {validateThemePayload} = require('../dist/validation.js');
+const {validateThemePayload, themeBrandColor} = require('../dist/validation.js');
 
 /** @typedef {import('../lib/schema').ThemeMetadata} ThemeMetadata */
 /** @typedef {import('../lib/schema').ThemeTag} ThemeTag */
+
+const schemaPath = 'themes/meta.schema.json';
+if (
+    JSON.stringify(JSON.parse(await readFile(schemaPath, 'utf8'))) !==
+    JSON.stringify(metadataSchema)
+) {
+    throw new Error('Run npm run schema to update themes/meta.schema.json');
+}
 
 const OUT_DIR = 'dist/catalog';
 const MODES = /** @type {const} */ (['light', 'dark']);
@@ -122,6 +130,9 @@ for (const expectedId of themeIds) {
             'formatThemePayloadFile',
         );
         const payload = validateThemePayload(sourcePayload);
+        if (themeBrandColor(payload) !== metadata.brandColor.toUpperCase()) {
+            throw new Error('brandColor does not match the light theme');
+        }
         addJson(getThemeMetadataPath(metadata.id), metadata);
         addJson(getThemePayloadPath(metadata.id), payload);
         const theme = normalizeImportedTheme(parseJSON(payload), payload);

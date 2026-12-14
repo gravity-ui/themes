@@ -16,17 +16,17 @@
     "build": "npm run build:lib && node scripts/build-catalog.mjs",
     "render:build": "next build renderer",
     "render:start": "next start renderer -p 3010",
-    "render:submission": "node scripts/render-submission.mjs",
     "test": "npm run build && npm run typecheck && npm run lint",
     "prepare": "npm run build",
     "lint:js": "eslint . --max-warnings 0",
     "lint:styles": "stylelint \"renderer/**/*.scss\"",
     "lint:prettier": "prettier --check .",
     "lint": "npm run lint:js && npm run lint:styles && npm run lint:prettier",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p renderer && tsc -p tsconfig.scripts.json"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p renderer && tsc -p tsconfig.scripts.json",
+    "schema": "npm run build:lib && node -e \"require('fs').writeFileSync('themes/meta.schema.json', JSON.stringify(require('./dist/schema').metadataSchema, null, 2))\" && prettier --write themes/meta.schema.json"
   },
   "dependencies": {
-    "@gravity-ui/uikit-themer": "^1.8.0",
+    "@gravity-ui/uikit-themer": "^2.3.0",
     "chroma-js": "^3.1.2",
     "postcss": "8.5.33"
   },
@@ -104,5 +104,8 @@
       "default": "./dist/css.js"
     },
     "./css/*": "./dist/catalog/css/*"
+  },
+  "peerDependencies": {
+    "@gravity-ui/uikit": "^7.47.1"
   }
 }

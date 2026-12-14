@@ -1,4 +1,9 @@
-import {isPrivateColorCssVariable} from '@gravity-ui/uikit-themer';
+import {
+    DEFAULT_THEME,
+    generateJSON,
+    isPrivateColorCssVariable,
+    validateJSON,
+} from '@gravity-ui/uikit-themer';
 import chroma from 'chroma-js';
 
 import {colorReference, normalizeColorLiteral} from './color-reference';
@@ -195,8 +200,8 @@ export function validateThemePayload(value: unknown): ThemePayload {
         throw new SubmissionValidationError('theme must be an object');
     }
     const entries = Object.entries(value as Record<string, unknown>);
-    if (!entries.length || entries.length > MAX_PAYLOAD_KEYS) {
-        throw new SubmissionValidationError('theme has an unexpected number of variables');
+    if (entries.length > MAX_PAYLOAD_KEYS || !validateJSON(value).valid) {
+        throw new SubmissionValidationError('invalid Themer variables');
     }
     const payload: ThemePayload = {};
     for (const [key, item] of entries) {
@@ -214,14 +219,16 @@ export function validateThemePayload(value: unknown): ThemePayload {
         }
         payload[key] = readThemeModeValue(key, record);
     }
-    const normalized = resolveThemeColors(payload, true);
-    const brand = normalized['--g-color-base-brand'];
-    const brandValues =
-        brand && ('value' in brand ? [brand.value] : [brand.light.value, brand.dark.value]);
-    if (!brandValues || brandValues.some((brandValue) => !brandValue)) {
-        throw new SubmissionValidationError('theme has no brand color');
-    }
-    return normalized;
+    return resolveThemeColors(payload, true);
+}
+
+const defaultBrand = generateJSON({theme: DEFAULT_THEME, libraries: ['illustrations']})[
+    '--g-color-base-brand'
+];
+
+export function themeBrandColor(payload: ThemePayload) {
+    const brand = payload['--g-color-base-brand'] ?? defaultBrand;
+    return normalizeBrandColor('value' in brand ? brand.value : brand.light.value);
 }
 
 // Themer chains color references two or three links deep; longer chains are
