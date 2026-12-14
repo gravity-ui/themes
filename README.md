@@ -98,77 +98,16 @@ npm run render:build
 1. Export JSON from [Themer](https://gravity-ui.com/themer).
 2. Choose a unique theme name. Its id is derived from the name: lowercase, Cyrillic transliterated to Latin, every other run of non-alphanumeric characters replaced with `-` (`toThemeId` in `@gravity-ui/themes/schema`; `Retro Wave Radio` becomes `retro-wave-radio`). Add `themes/<id>.theme.json` and `themes/<id>.meta.json`. The metadata `id` must equal the file name without `.meta.json`. Both files must be byte-equal to the output of `formatThemeMetadataFile` and `formatThemePayloadFile` from `@gravity-ui/themes/files` for their parsed content: 4-space JSON with a trailing newline, metadata starting with `"$schema": "./meta.schema.json"`. The catalog build rejects any other formatting, and Prettier does not touch these files.
 3. Fill metadata according to [`themes/meta.schema.json`](themes/meta.schema.json): name, author, English/Russian descriptions, tags and `#RRGGBB` brand color. Names must be unique after trimming and case normalization, and their ids must be unique too.
-4. Add `previews/<id>-light.png` and `previews/<id>-dark.png`, both 740 by 500 pixels. Generate them with the pinned renderer below; do not substitute images from an unrelated renderer revision.
-5. Run `npm test`, `npm run render:build` and `npm pack --dry-run`. Submit a pull request with a Conventional Commit title, such as `feat(themes): add a new theme`.
+4. Open a PR containing only the two JSON files and enable maintainer edits. Use a Conventional Commit title such as `feat(themes): add a new theme`.
+5. CI renders both previews on Linux. Missing images intentionally fail verification until the bot adds them to the same branch. The next CI run checks the exact bytes. If the bot cannot write to the fork, add the two files from the `rendered-previews` artifact under `previews/`. Never regenerate those bytes on another platform.
 
-The catalog build validates metadata and payloads and writes the files above to `dist/catalog/`, previews included as separate PNGs. Source PNGs in `previews/` are not duplicated in the npm package. Font licenses in `licenses/` are included in the package.
+The submission form offers five tags. The catalog also supports accessible, creative, modern and high-readability for existing entries. Run `npm run schema` after changing metadata rules. The catalog checks the name-derived id and the light brand color against the payload. Compact payloads omit defaults.
 
-### Generate or update previews
+### Rollout
 
-After `npm ci`, run `npm run render:build`, install the pinned Chromium with `npx playwright install --with-deps chromium`, then run `npm run render:start` in a separate terminal. The renderer listens at `http://127.0.0.1:3010`.
-
-`npm run render:submission` reads these environment variables, using the same protocol as the render workflow:
-
-| Variable            | Value                                                                      |
-| ------------------- | -------------------------------------------------------------------------- |
-| `SUBMISSION`        | Raw-deflate compressed UTF-8 JSON `{metadata, payload}`, encoded as base64 |
-| `JOB_ID`            | A 36-character lowercase hexadecimal/hyphen correlation id                 |
-| `USER_ID`           | A positive safe-integer GitHub account id                                  |
-| `THEME_HASH`        | SHA-256 of the sender's serialized `{metadata, payload}` pair              |
-| `RENDERER_REVISION` | The full 40-character renderer commit SHA                                  |
-| `GITHUB_SHA`        | The same commit SHA                                                        |
-| `GITHUB_RUN_ID`     | The numeric run id                                                         |
-
-For a local regeneration, construct the environment from the source files and run the same script (replace `coffee` with your id):
-
-```sh
-node --input-type=module <<'JS'
-import {createHash} from 'node:crypto';
-import {readFileSync, writeFileSync} from 'node:fs';
-import {createRequire} from 'node:module';
-import {execFileSync} from 'node:child_process';
-import {deflateRawSync} from 'node:zlib';
-
-const require = createRequire(import.meta.url);
-const {validateThemePayload} = require('./dist/validation.js');
-const id = 'coffee';
-const metadata = JSON.parse(readFileSync(`themes/${id}.meta.json`, 'utf8'));
-// The editor hint is not part of the metadata.
-delete metadata.$schema;
-const payload = validateThemePayload(JSON.parse(readFileSync(`themes/${id}.theme.json`, 'utf8')));
-const canonical = JSON.stringify({metadata, payload});
-const revision = execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim();
-execFileSync(process.execPath, ['scripts/render-submission.mjs'], {
-    stdio: 'inherit',
-    env: {
-        ...process.env,
-        SUBMISSION: deflateRawSync(Buffer.from(canonical)).toString('base64'),
-        JOB_ID: '00000000-0000-0000-0000-000000000000',
-        USER_ID: '1',
-        THEME_HASH: createHash('sha256').update(canonical).digest('hex'),
-        RENDERER_REVISION: revision,
-        GITHUB_SHA: revision,
-        GITHUB_RUN_ID: '0',
-    },
-});
-const result = JSON.parse(readFileSync('output/result.json', 'utf8'));
-for (const mode of ['light', 'dark']) {
-    writeFileSync(`previews/${id}-${mode}.png`, Buffer.from(result.files[mode], 'base64'));
-}
-JS
-```
-
-The six font families are pinned `@fontsource` dependencies, served locally by the renderer. The browser viewport is 740 by 375 at DPR 2; the capture root is 555 by 375, resized to a 740 by 500 PNG. Keep these dimensions and the pinned dependencies unchanged when regenerating comparable previews.
-
-## Trusted renderer workflow
-
-[`render-submission.yml`](.github/workflows/render-submission.yml) is dispatched at an immutable protected renderer tag. Set repository variable `TRUSTED_RENDERER_REVISION` to the tag's full reviewed commit SHA. The `revision` input, `github.sha` and this allowlist must match before checkout. The workflow never checks out contributor refs or fetches submitted URLs. Workflow inputs are passed through environment variables, never interpolated as shell source.
-
-Dispatch inputs are `job_id`, `revision`, `theme_hash`, `user_id` and `submission`, corresponding to the variables above. A dispatcher needs Actions write and Contents read access to this repository. Credentials for dispatch stay with the dispatcher, not in theme data or workflow inputs.
-
-The complete serialized workflow-dispatch input body must fit GitHub's 65,535-character limit. The decoded submission is bounded to 1 MiB and is never truncated. Oversize input must be rejected by the dispatcher before sending it. See [GitHub's workflow-dispatch limits](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch).
-
-The renderer verifies the hash of the submitted metadata and payload, validates both, and renders the normalized payload. It blocks browser requests outside its loopback origin. The artifact named `theme-job:<id>` in the run title corresponds to an uploaded artifact named `theme-job-<id>`, retained for one day, with exactly one `result.json`. That file contains the original hash-bound metadata and payload, numeric user/run ids, job id, revision, theme hash, both base64 PNGs and their SHA-256 hashes. Consumers must verify the trusted run identity/revision and the input correlation, PNG hashes and dimensions before using the result for repository writes. A matching title alone does not authenticate a run.
+1. Merge the catalog workflows to main. Enable public forks and configure the GitHub App below. Verify permissions with a fork PR, including first-time contributor approval. The write job never runs contributor code and requires an unchanged head. An installation restricted to the upstream repository may lack write access to forks.
+2. Publish the package through the release PR. Consumers must load UIKit and the fonts referenced by the theme separately. The CSS contains no font imports.
+3. Switch Landing to the published version and check the organization allows its OAuth App. Configure the repository, OAuth credentials and session key before enabling submissions. Remove the old renderer tag and revision settings only once the old Landing is retired.
 
 ## Releases
 

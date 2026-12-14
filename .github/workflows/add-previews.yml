@@ -1,0 +1,82 @@
+name: Add theme previews
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+
+jobs:
+  publish:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.path == '.github/workflows/ci.yml'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Identify the exact open theme PR
+        id: theme
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run=$(jq -c '.workflow_run' "$GITHUB_EVENT_PATH")
+          sha=$(jq -r .head_sha <<< "$run")
+          repo=$(jq -r .head_repository.full_name <<< "$run")
+          test "$repo" != "$GITHUB_REPOSITORY" || exit 0
+          branch=$(jq -r .head_branch <<< "$run")
+          api="repos/$GITHUB_REPOSITORY"
+          pr=$(gh api "$api/commits/$sha/pulls" --jq '.[]' | jq -sc --arg repo "$repo" --arg branch "$branch" --arg sha "$sha" --arg base "$GITHUB_REPOSITORY" '
+            map(select(.state == "open" and .base.repo.full_name == $base and .base.ref == "main" and
+              .head.repo.full_name == $repo and .head.ref == $branch and .head.sha == $sha))
+            | if length == 1 then .[0].number else empty end')
+          test -n "$pr" || exit 0
+          files=$(gh api --paginate "$api/pulls/$pr/files" --jq '.[]' | jq -sc 'sort_by(.filename)')
+          id=$(jq -r '.[0].filename | capture("^themes/(?<id>[a-z0-9]+(-[a-z0-9]+)*)[.]meta[.]json$").id' <<< "$files")
+          test -n "$id" || exit 0
+          jq -e --arg id "$id" 'all(.[]; .status == "added") and
+            (map(.filename) == ["themes/\($id).meta.json", "themes/\($id).theme.json"])' <<< "$files" || exit 0
+          gh api "$api/pulls/$pr" | jq -e --arg sha "$sha" '.maintainer_can_modify and .state == "open" and .head.sha == $sha and .changed_files == 2' || exit 0
+          run_id=$(jq -r .id <<< "$run")
+          artifact=$(gh api "$api/actions/runs/$run_id/artifacts" --jq '.artifacts[] | select(.name=="rendered-previews" and .size_in_bytes < 8388608) | .id')
+          test -n "$artifact" || exit 0
+          gh api "$api/actions/artifacts/$artifact/zip" > previews.zip
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+      - name: Validate only the two expected images
+        if: steps.theme.outputs.id
+        env:
+          THEME: ${{ steps.theme.outputs.id }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, struct, zipfile
+          run = json.load(open(os.environ['GITHUB_EVENT_PATH']))['workflow_run']
+          files = []
+          with zipfile.ZipFile('previews.zip') as archive:
+              if len(archive.infolist()) != 2:
+                  raise ValueError('Expected two previews')
+              for mode in ('light', 'dark'):
+                  name = f"{os.environ['THEME']}-{mode}.png"
+                  with archive.open(name) as stream:
+                      image = stream.read(4 * 1024 * 1024 + 1)
+                  if len(image) > 4 * 1024 * 1024 or not image.startswith(b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR' + struct.pack('>II', 740, 500)):
+                      raise ValueError('Invalid preview')
+                  files.append({'path': 'previews/' + name, 'contents': base64.b64encode(image).decode()})
+          data = {'branch': {'repositoryNameWithOwner': run['head_repository']['full_name'], 'branchName': run['head_branch']},
+                  'expectedHeadOid': run['head_sha'], 'message': {'headline': 'chore: add theme previews'}, 'fileChanges': {'additions': files}}
+          query = 'mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { url } } }'
+          with open('commit.json', 'w') as f:
+              json.dump({'query': query, 'variables': {'input': data}}, f)
+          PY
+      - uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2.2.2
+        if: steps.theme.outputs.id
+        id: app
+        with:
+          app-id: ${{ secrets.GRAVITY_UI_APP_ID }}
+          private-key: ${{ secrets.GRAVITY_UI_APP_PRIVATE_KEY }}
+          permission-contents: write
+      - name: Commit only if the PR head is unchanged
+        if: steps.theme.outputs.id
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: gh api graphql --input commit.json
