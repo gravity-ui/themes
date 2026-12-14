@@ -219,7 +219,12 @@ export function validateThemePayload(value: unknown): ThemePayload {
         }
         payload[key] = readThemeModeValue(key, record);
     }
-    return resolveThemeColors(payload, true);
+    const normalized = resolveThemeColors(payload, true);
+    const brand = normalized['--g-color-base-brand'];
+    if (brand && ('value' in brand ? !brand.value : !brand.light.value || !brand.dark.value)) {
+        throw new SubmissionValidationError('theme has an empty brand color');
+    }
+    return normalized;
 }
 
 const defaultBrand = generateJSON({theme: DEFAULT_THEME, libraries: ['illustrations']})[
