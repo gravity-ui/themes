@@ -123,13 +123,15 @@ function assertKnownKeys(id: string, label: string, value: object, allowed: read
 export const GITHUB_PROFILE =
     /^https:\/\/github\.com\/[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/;
 
+const NON_BLANK = /\S/;
+
 function validateAuthor(id: string, value: unknown) {
     if (!value || typeof value !== 'object') {
         throw new ThemeMetadataValidationError(`[${id}] author must be an object`);
     }
     assertKnownKeys(id, 'author', value, ['name', 'url']);
     const author = value as Record<string, unknown>;
-    if (typeof author.name !== 'string' || !author.name.trim()) {
+    if (typeof author.name !== 'string' || !NON_BLANK.test(author.name)) {
         throw new ThemeMetadataValidationError(`[${id}] author.name must be a non-empty string`);
     }
     if (
@@ -150,7 +152,7 @@ function validateDescription(id: string, value: unknown) {
     const description = value as Record<string, unknown>;
     for (const language of ['en', 'ru'] as const) {
         const text = description[language];
-        if (typeof text !== 'string' || !text.trim()) {
+        if (typeof text !== 'string' || !NON_BLANK.test(text)) {
             throw new ThemeMetadataValidationError(
                 `[${id}] description.${language} must be a non-empty string`,
             );
@@ -197,7 +199,7 @@ export function validateThemeMetadata(value: unknown): asserts value is ThemeMet
 
     assertKnownKeys(id, 'metadata', v, METADATA_KEYS);
 
-    if (typeof v.name !== 'string' || !v.name.trim()) {
+    if (typeof v.name !== 'string' || !NON_BLANK.test(v.name)) {
         throw new ThemeMetadataValidationError(`[${id}] name must be a non-empty string`);
     }
     if (Array.from(v.name).length > MAX_THEME_NAME_LENGTH) {
@@ -243,7 +245,7 @@ export const metadataSchema = {
         },
         name: {
             type: 'string',
-            minLength: 1,
+            pattern: NON_BLANK.source,
             maxLength: MAX_THEME_NAME_LENGTH,
             description: 'Display name. Not localized (brand names stay original).',
         },
@@ -254,7 +256,7 @@ export const metadataSchema = {
             properties: {
                 name: {
                     type: 'string',
-                    minLength: 1,
+                    pattern: NON_BLANK.source,
                 },
                 url: {
                     type: 'string',
@@ -269,12 +271,12 @@ export const metadataSchema = {
             properties: {
                 en: {
                     type: 'string',
-                    minLength: 1,
+                    pattern: NON_BLANK.source,
                     maxLength: MAX_DESCRIPTION_LENGTH,
                 },
                 ru: {
                     type: 'string',
-                    minLength: 1,
+                    pattern: NON_BLANK.source,
                     maxLength: MAX_DESCRIPTION_LENGTH,
                 },
             },
