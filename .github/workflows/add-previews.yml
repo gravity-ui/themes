@@ -33,11 +33,13 @@ jobs:
             | if length == 1 then .[0].number else empty end')
           test -n "$pr" || exit 0
           files=$(gh api --paginate "$api/pulls/$pr/files" --jq '.[]' | jq -sc 'sort_by(.filename)')
-          id=$(jq -r '.[0].filename | capture("^themes/(?<id>[a-z0-9]+(-[a-z0-9]+)*)[.]meta[.]json$").id' <<< "$files")
+          id=$(jq -r '[.[] | .filename | capture("^themes/(?<id>[a-z0-9]+(-[a-z0-9]+)*)[.]meta[.]json$").id][0] // empty' <<< "$files")
           test -n "$id" || exit 0
-          jq -e --arg id "$id" 'all(.[]; .status == "added") and
-            (map(.filename) == ["themes/\($id).meta.json", "themes/\($id).theme.json"])' <<< "$files" || exit 0
-          gh api "$api/pulls/$pr" | jq -e --arg sha "$sha" '.maintainer_can_modify and .state == "open" and .head.sha == $sha and .changed_files == 2' || exit 0
+          jq -e --arg id "$id" 'all(.[]; .status == "added") and (
+            (map(.filename) == ["themes/\($id).meta.json", "themes/\($id).theme.json"]) or
+            (map(.filename) == ["previews/\($id)-dark.png", "previews/\($id)-light.png", "themes/\($id).meta.json", "themes/\($id).theme.json"])
+          )' <<< "$files" || exit 0
+          gh api "$api/pulls/$pr" | jq -e --arg sha "$sha" '.maintainer_can_modify and .state == "open" and .head.sha == $sha and (.changed_files == 2 or .changed_files == 4)' || exit 0
           run_id=$(jq -r .id <<< "$run")
           artifact=$(gh api "$api/actions/runs/$run_id/artifacts" --jq '.artifacts[] | select(.name=="rendered-previews" and .size_in_bytes < 8388608) | .id')
           test -n "$artifact" || exit 0
