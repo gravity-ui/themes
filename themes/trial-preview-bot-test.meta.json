@@ -7,7 +7,8 @@
         "url": "https://github.com/Sociopacific"
     },
     "description": {
-        "en": "Temporary trial theme to verify preview bot on a fork PR."
+        "en": "Temporary trial theme to verify preview bot on a fork PR.",
+        "ru": "Временная тестовая тема для проверки бота превью на форк-PR."
     },
     "tags": [
         "modern"
