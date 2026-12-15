@@ -27,7 +27,7 @@
     "schema": "npm run build:lib && node -e \"require('fs').writeFileSync('themes/meta.schema.json', JSON.stringify(require('./dist/schema').metadataSchema, null, 2))\" && prettier --write themes/meta.schema.json"
   },
   "dependencies": {
-    "@gravity-ui/uikit-themer": "^2.3.0",
+    "@gravity-ui/uikit-themer": "^2.3.2",
     "chroma-js": "^3.1.2",
     "postcss": "8.5.33"
   },

@@ -3,6 +3,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 
+import {
+    DEFAULT_THEME,
+    generateJSON,
+    updateBaseColor,
+    updateUtilityColor,
+} from '@gravity-ui/uikit-themer';
+
 import {ThemeMetadataValidationError, toThemeId, validateThemeMetadata} from '../dist/schema.js';
 import {
     SubmissionMetadataError,
@@ -178,5 +185,41 @@ test('validateThemePayload rejects circular, missing, and too-deep color referen
     assert.throws(
         () => validateThemePayload(deepChain),
         (err) => err instanceof SubmissionValidationError && /longer than 8/.test(err.message),
+    );
+});
+
+test('validateThemePayload accepts compact Themer export after brand preset update and surfaces validateJSON errors', () => {
+    const withBrandLight = updateBaseColor({
+        theme: DEFAULT_THEME,
+        colorToken: 'brand',
+        themeVariant: 'light',
+        value: '#2f6feb',
+    });
+    const withBrand = updateBaseColor({
+        theme: withBrandLight,
+        colorToken: 'brand',
+        themeVariant: 'dark',
+        value: '#58a6ff',
+    });
+    const withPreset = updateUtilityColor({
+        theme: withBrand,
+        colorToken: 'base-brand',
+        themeVariant: 'light',
+        value: 'private.brand.550-solid',
+    });
+    const exported = generateJSON({
+        theme: withPreset,
+        ignoreDefaultValues: true,
+        libraries: ['illustrations'],
+    });
+    const validated = validateThemePayload(exported);
+    assert.match(themeBrandColor(validated), /^#[0-9A-F]{6}$/);
+
+    assert.throws(
+        () => validateThemePayload({'--g-color-text-primry': modeColor('#112233')}),
+        (err) =>
+            err instanceof SubmissionValidationError &&
+            err.message.includes('invalid Themer variables:') &&
+            err.message.includes('--g-color-text-primry'),
     );
 });
