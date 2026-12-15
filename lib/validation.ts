@@ -200,8 +200,19 @@ export function validateThemePayload(value: unknown): ThemePayload {
         throw new SubmissionValidationError('theme must be an object');
     }
     const entries = Object.entries(value as Record<string, unknown>);
-    if (entries.length > MAX_PAYLOAD_KEYS || !validateJSON(value).valid) {
-        throw new SubmissionValidationError('invalid Themer variables');
+    if (entries.length > MAX_PAYLOAD_KEYS) {
+        throw new SubmissionValidationError(`too many theme variables (max ${MAX_PAYLOAD_KEYS})`);
+    }
+    const validation = validateJSON(value);
+    if (!validation.valid) {
+        const details = validation.errors
+            .slice(0, 5)
+            .map((error) => error.message)
+            .filter(Boolean)
+            .join('; ');
+        throw new SubmissionValidationError(
+            details ? `invalid Themer variables: ${details}` : 'invalid Themer variables',
+        );
     }
     const payload: ThemePayload = {};
     for (const [key, item] of entries) {
