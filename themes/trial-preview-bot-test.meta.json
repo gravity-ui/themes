@@ -1,0 +1,16 @@
+{
+    "$schema": "./meta.schema.json",
+    "id": "trial-preview-bot-test",
+    "name": "Trial Preview Bot Test",
+    "author": {
+        "name": "Sociopacific",
+        "url": "https://github.com/Sociopacific"
+    },
+    "description": {
+        "en": "Temporary trial theme to verify preview bot on a fork PR."
+    },
+    "tags": [
+        "modern"
+    ],
+    "brandColor": "#B7410E"
+}
