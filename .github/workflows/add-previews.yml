@@ -25,9 +25,10 @@ jobs:
           sha=$(jq -r .head_sha <<< "$run")
           repo=$(jq -r .head_repository.full_name <<< "$run")
           test "$repo" != "$GITHUB_REPOSITORY" || exit 0
+          owner=${repo%%/*}
           branch=$(jq -r .head_branch <<< "$run")
           api="repos/$GITHUB_REPOSITORY"
-          pr=$(gh api "$api/commits/$sha/pulls" --jq '.[]' | jq -sc --arg repo "$repo" --arg branch "$branch" --arg sha "$sha" --arg base "$GITHUB_REPOSITORY" '
+          pr=$(gh api -X GET "$api/pulls" -f state=open -f base=main -f "head=$owner:$branch" --jq '.[]' | jq -sc --arg repo "$repo" --arg branch "$branch" --arg sha "$sha" --arg base "$GITHUB_REPOSITORY" '
             map(select(.state == "open" and .base.repo.full_name == $base and .base.ref == "main" and
               .head.repo.full_name == $repo and .head.ref == $branch and .head.sha == $sha))
             | if length == 1 then .[0].number else empty end')
