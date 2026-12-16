@@ -1,0 +1,19 @@
+{
+    "$schema": "./meta.schema.json",
+    "id": "e2e-smoke-test",
+    "name": "E2E Smoke Test",
+    "author": {
+        "name": "Aleksandr Iakimov",
+        "url": "https://github.com/Sociopacific"
+    },
+    "description": {
+        "en": "Temporary end-to-end verification theme from dev stand.",
+        "ru": "Временная тема для сквозной проверки с dev-стенда."
+    },
+    "tags": [
+        "high-contrast",
+        "minimal",
+        "corporate"
+    ],
+    "brandColor": "#CBFF5C"
+}
