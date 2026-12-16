@@ -1,0 +1,19 @@
+{
+    "$schema": "./meta.schema.json",
+    "id": "test",
+    "name": "Test",
+    "author": {
+        "name": "dgaponov",
+        "url": "https://github.com/dgaponov"
+    },
+    "description": {
+        "en": "qwrqwrqw",
+        "ru": "qwrqwrwqr"
+    },
+    "tags": [
+        "high-contrast",
+        "minimal",
+        "pastel"
+    ],
+    "brandColor": "#A54545"
+}
