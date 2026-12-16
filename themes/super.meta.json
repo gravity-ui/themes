@@ -1,0 +1,19 @@
+{
+    "$schema": "./meta.schema.json",
+    "id": "super",
+    "name": "super",
+    "author": {
+        "name": "dgaponov",
+        "url": "https://github.com/dgaponov"
+    },
+    "description": {
+        "en": "super theme",
+        "ru": "super theme"
+    },
+    "tags": [
+        "high-contrast",
+        "minimal",
+        "colorful"
+    ],
+    "brandColor": "#FFBE5C"
+}
