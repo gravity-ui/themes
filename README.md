@@ -1,6 +1,10 @@
 # Gravity UI Themes
 
-A public catalog of [Gravity UI](https://gravity-ui.com) themes with metadata, validated Themer JSON and light/dark previews. See all themes in [GALLERY.md](GALLERY.md). The package also provides shared submission validation, import normalization and a built-in font registry.
+A public catalog of [Gravity UI](https://gravity-ui.com) themes with metadata, validated Themer JSON and light/dark previews. The package also provides shared submission validation, import normalization and a built-in font registry.
+
+## Themes
+
+All themes with previews and the import of each one are listed in **[GALLERY.md](GALLERY.md)**. You can also try them in the [gallery on gravity-ui.com](https://gravity-ui.com/themes).
 
 ## Installation
 
@@ -12,7 +16,7 @@ npm install @gravity-ui/themes
 
 ### Apply a theme
 
-Import the CSS of a theme after the UIKit styles. The id of a theme is its file name in `themes/`, for example `coffee`.
+Import the CSS of a theme after the UIKit styles. The id of a theme is its file name in `themes/`, for example `coffee`. [GALLERY.md](GALLERY.md) has the import of every theme.
 
 ```ts
 import '@gravity-ui/uikit/styles/styles.css';
