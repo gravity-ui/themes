@@ -24,9 +24,12 @@ jobs:
           run=$(jq -c '.workflow_run' "$GITHUB_EVENT_PATH")
           sha=$(jq -r .head_sha <<< "$run")
           repo=$(jq -r .head_repository.full_name <<< "$run")
-          test "$repo" != "$GITHUB_REPOSITORY" || exit 0
           owner=${repo%%/*}
           branch=$(jq -r .head_branch <<< "$run")
+          # Landing submits themes as theme/* branches of this repository; contributors use forks.
+          if test "$repo" = "$GITHUB_REPOSITORY"; then
+            case "$branch" in theme/*) ;; *) exit 0 ;; esac
+          fi
           api="repos/$GITHUB_REPOSITORY"
           pr=$(gh api -X GET "$api/pulls" -f state=open -f base=main -f "head=$owner:$branch" --jq '.[]' | jq -sc --arg repo "$repo" --arg branch "$branch" --arg sha "$sha" --arg base "$GITHUB_REPOSITORY" '
             map(select(.state == "open" and .base.repo.full_name == $base and .base.ref == "main" and
@@ -40,7 +43,7 @@ jobs:
             (map(.filename) == ["themes/\($id).meta.json", "themes/\($id).theme.json"]) or
             (map(.filename) == ["previews/\($id)-dark.png", "previews/\($id)-light.png", "themes/\($id).meta.json", "themes/\($id).theme.json"])
           )' <<< "$files" || exit 0
-          gh api "$api/pulls/$pr" | jq -e --arg sha "$sha" '.maintainer_can_modify and .state == "open" and .head.sha == $sha and (.changed_files == 2 or .changed_files == 4)' || exit 0
+          gh api "$api/pulls/$pr" | jq -e --arg sha "$sha" --arg base "$GITHUB_REPOSITORY" '(.maintainer_can_modify or .head.repo.full_name == $base) and .state == "open" and .head.sha == $sha and (.changed_files == 2 or .changed_files == 4)' || exit 0
           run_id=$(jq -r .id <<< "$run")
           artifact=$(gh api "$api/actions/runs/$run_id/artifacts" --jq '.artifacts[] | select(.name=="rendered-previews" and .size_in_bytes < 8388608) | .id')
           test -n "$artifact" || exit 0
