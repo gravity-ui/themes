@@ -1,0 +1,445 @@
+{
+    "--g-font-family-monospace": {
+        "value": "'Roboto Mono', 'Monaco', 'Consolas', 'Liberation Mono', 'Ubuntu Mono', 'DejaVu Sans Mono', 'Courier New', 'Courier', monospace"
+    },
+    "--g-text-code-font-family": {
+        "value": "'Roboto Mono', 'Monaco', 'Consolas', 'Liberation Mono', 'Ubuntu Mono', 'DejaVu Sans Mono', 'Courier New', 'Courier', monospace",
+        "ref": "--g-font-family-monospace"
+    },
+    "--g-color-private-brand-50": {
+        "light": {
+            "value": "rgb(49 78 60 / 0.1)"
+        },
+        "dark": {
+            "value": "rgb(49 78 60 / 0.1)"
+        }
+    },
+    "--g-color-private-brand-100": {
+        "light": {
+            "value": "rgb(49 78 60 / 0.15)"
+        },
+        "dark": {
+            "value": "rgb(49 78 60 / 0.15)"
+        }
+    },
+    "--g-color-private-brand-150": {
+        "light": {
+            "value": "rgb(49 78 60 / 0.2)"
+        },
+        "dark": {
+            "value": "rgb(49 78 60 / 0.2)"
+        }
+    },
+    "--g-color-private-brand-200": {
+        "light": {
+            "value": "rgb(49 78 60 / 0.3)"
+        },
+        "dark": {
+            "value": "rgb(49 78 60 / 0.3)"
+        }
+    },
+    "--g-color-private-brand-250": {
+        "light": {
+            "value": "rgb(49 78 60 / 0.4)"
+        },
+        "dark": {
+            "value": "rgb(49 78 60 / 0.4)"
+        }
+    },
+    "--g-color-private-brand-300": {
+        "light": {
+            "value": "rgb(49 78 60 / 0.5)"
+        },
+        "dark": {
+            "value": "rgb(49 78 60 / 0.5)"
+        }
+    },
+    "--g-color-private-brand-350": {
+        "light": {
+            "value": "rgb(49 78 60 / 0.6)"
+        },
+        "dark": {
+            "value": "rgb(49 78 60 / 0.6)"
+        }
+    },
+    "--g-color-private-brand-400": {
+        "light": {
+            "value": "rgb(49 78 60 / 0.7)"
+        },
+        "dark": {
+            "value": "rgb(49 78 60 / 0.7)"
+        }
+    },
+    "--g-color-private-brand-450": {
+        "light": {
+            "value": "rgb(49 78 60 / 0.8)"
+        },
+        "dark": {
+            "value": "rgb(49 78 60 / 0.8)"
+        }
+    },
+    "--g-color-private-brand-500": {
+        "light": {
+            "value": "rgb(49 78 60 / 0.9)"
+        },
+        "dark": {
+            "value": "rgb(49 78 60 / 0.9)"
+        }
+    },
+    "--g-color-private-brand-550": {
+        "light": {
+            "value": "rgb(49 78 60)"
+        },
+        "dark": {
+            "value": "rgb(49 78 60)"
+        }
+    },
+    "--g-color-private-brand-550-solid": {
+        "light": {
+            "value": "rgb(49 78 60)"
+        },
+        "dark": {
+            "value": "rgb(49 78 60)"
+        }
+    },
+    "--g-color-private-brand-1000-solid": {
+        "light": {
+            "value": "rgb(36 36 38)"
+        },
+        "dark": {
+            "value": "rgb(224 228 226)"
+        }
+    },
+    "--g-color-private-brand-950-solid": {
+        "light": {
+            "value": "rgb(37 39 39)"
+        },
+        "dark": {
+            "value": "rgb(214 220 216)"
+        }
+    },
+    "--g-color-private-brand-900-solid": {
+        "light": {
+            "value": "rgb(39 44 42)"
+        },
+        "dark": {
+            "value": "rgb(193 202 197)"
+        }
+    },
+    "--g-color-private-brand-850-solid": {
+        "light": {
+            "value": "rgb(40 49 44)"
+        },
+        "dark": {
+            "value": "rgb(173 184 177)"
+        }
+    },
+    "--g-color-private-brand-800-solid": {
+        "light": {
+            "value": "rgb(42 54 47)"
+        },
+        "dark": {
+            "value": "rgb(152 167 158)"
+        }
+    },
+    "--g-color-private-brand-750-solid": {
+        "light": {
+            "value": "rgb(43 58 50)"
+        },
+        "dark": {
+            "value": "rgb(131 149 138)"
+        }
+    },
+    "--g-color-private-brand-700-solid": {
+        "light": {
+            "value": "rgb(45 63 52)"
+        },
+        "dark": {
+            "value": "rgb(111 131 119)"
+        }
+    },
+    "--g-color-private-brand-650-solid": {
+        "light": {
+            "value": "rgb(46 68 55)"
+        },
+        "dark": {
+            "value": "rgb(90 113 99)"
+        }
+    },
+    "--g-color-private-brand-600-solid": {
+        "light": {
+            "value": "rgb(48 73 57)"
+        },
+        "dark": {
+            "value": "rgb(70 96 80)"
+        }
+    },
+    "--g-color-private-brand-500-solid": {
+        "light": {
+            "value": "rgb(70 96 80)"
+        },
+        "dark": {
+            "value": "rgb(48 73 57)"
+        }
+    },
+    "--g-color-private-brand-450-solid": {
+        "light": {
+            "value": "rgb(90 113 99)"
+        },
+        "dark": {
+            "value": "rgb(46 68 55)"
+        }
+    },
+    "--g-color-private-brand-400-solid": {
+        "light": {
+            "value": "rgb(111 131 119)"
+        },
+        "dark": {
+            "value": "rgb(45 63 52)"
+        }
+    },
+    "--g-color-private-brand-350-solid": {
+        "light": {
+            "value": "rgb(131 149 138)"
+        },
+        "dark": {
+            "value": "rgb(43 58 50)"
+        }
+    },
+    "--g-color-private-brand-300-solid": {
+        "light": {
+            "value": "rgb(152 167 158)"
+        },
+        "dark": {
+            "value": "rgb(42 54 47)"
+        }
+    },
+    "--g-color-private-brand-250-solid": {
+        "light": {
+            "value": "rgb(173 184 177)"
+        },
+        "dark": {
+            "value": "rgb(40 49 44)"
+        }
+    },
+    "--g-color-private-brand-200-solid": {
+        "light": {
+            "value": "rgb(193 202 197)"
+        },
+        "dark": {
+            "value": "rgb(39 44 42)"
+        }
+    },
+    "--g-color-private-brand-150-solid": {
+        "light": {
+            "value": "rgb(214 220 216)"
+        },
+        "dark": {
+            "value": "rgb(37 39 39)"
+        }
+    },
+    "--g-color-private-brand-100-solid": {
+        "light": {
+            "value": "rgb(224 228 226)"
+        },
+        "dark": {
+            "value": "rgb(36 36 38)"
+        }
+    },
+    "--g-color-private-brand-50-solid": {
+        "light": {
+            "value": "rgb(234 237 236)"
+        },
+        "dark": {
+            "value": "rgb(36 34 37)"
+        }
+    },
+    "--g-color-text-brand": {
+        "light": {
+            "value": "rgb(45 63 52)",
+            "ref": "--g-color-private-brand-700-solid"
+        },
+        "dark": {
+            "value": "rgb(70 96 80)",
+            "ref": "--g-color-private-brand-600-solid"
+        }
+    },
+    "--g-color-text-brand-heavy": {
+        "light": {
+            "value": "rgb(45 63 52)",
+            "ref": "--g-color-private-brand-700-solid"
+        },
+        "dark": {
+            "value": "rgb(111 131 119)",
+            "ref": "--g-color-private-brand-700-solid"
+        }
+    },
+    "--g-color-text-brand-contrast": {
+        "light": {
+            "value": "rgb(255, 255, 255)",
+            "ref": "--g-color-text-light-primary"
+        },
+        "dark": {
+            "value": "rgba(255, 255, 255, 0.85)",
+            "ref": "--g-color-text-light-primary"
+        }
+    },
+    "--g-color-text-link": {
+        "light": {
+            "value": "rgb(48 73 57)",
+            "ref": "--g-color-private-brand-600-solid"
+        },
+        "dark": {
+            "value": "rgb(49 78 60)",
+            "ref": "--g-color-private-brand-550-solid"
+        }
+    },
+    "--g-color-text-link-hover": {
+        "light": {
+            "value": "rgb(42 54 47)",
+            "ref": "--g-color-private-brand-800-solid"
+        },
+        "dark": {
+            "value": "rgb(111 131 119)",
+            "ref": "--g-color-private-brand-700-solid"
+        }
+    },
+    "--g-color-text-link-visited": {
+        "light": {
+            "value": "rgb(143, 82, 204)",
+            "ref": "--g-color-private-purple-550-solid"
+        },
+        "dark": {
+            "value": "rgb(177, 134, 219)",
+            "ref": "--g-color-private-purple-700-solid"
+        }
+    },
+    "--g-color-text-link-visited-hover": {
+        "light": {
+            "value": "rgb(89, 56, 119)",
+            "ref": "--g-color-private-purple-800-solid"
+        },
+        "dark": {
+            "value": "rgb(210, 186, 235)",
+            "ref": "--g-color-private-purple-850-solid"
+        }
+    },
+    "--g-color-base-background": {
+        "light": {
+            "value": "rgb(255, 255, 255)"
+        },
+        "dark": {
+            "value": "rgb(34, 29, 34)"
+        }
+    },
+    "--g-color-base-brand": {
+        "light": {
+            "value": "rgb(49 78 60)",
+            "ref": "--g-color-private-brand-550-solid"
+        },
+        "dark": {
+            "value": "rgb(49 78 60)",
+            "ref": "--g-color-private-brand-550-solid"
+        }
+    },
+    "--g-color-base-brand-hover": {
+        "light": {
+            "value": "rgb(48 73 57)",
+            "ref": "--g-color-private-brand-600-solid"
+        },
+        "dark": {
+            "value": "rgb(90 113 99)",
+            "ref": "--g-color-private-brand-650-solid"
+        }
+    },
+    "--g-color-base-selection": {
+        "light": {
+            "value": "rgb(49 78 60 / 0.3)",
+            "ref": "--g-color-private-brand-200"
+        },
+        "dark": {
+            "value": "rgb(49 78 60 / 0.2)",
+            "ref": "--g-color-private-brand-150"
+        }
+    },
+    "--g-color-base-selection-hover": {
+        "light": {
+            "value": "rgb(49 78 60 / 0.5)",
+            "ref": "--g-color-private-brand-300"
+        },
+        "dark": {
+            "value": "rgb(49 78 60 / 0.3)",
+            "ref": "--g-color-private-brand-200"
+        }
+    },
+    "--g-color-line-brand": {
+        "light": {
+            "value": "rgb(48 73 57)",
+            "ref": "--g-color-private-brand-600-solid"
+        },
+        "dark": {
+            "value": "rgb(70 96 80)",
+            "ref": "--g-color-private-brand-600-solid"
+        }
+    },
+    "--gil-color-object-base": {
+        "light": {
+            "value": "rgb(49 78 60)",
+            "ref": "--g-color-private-brand-550-solid"
+        },
+        "dark": {
+            "value": "rgb(49 78 60)",
+            "ref": "--g-color-private-brand-550-solid"
+        }
+    },
+    "--gil-color-object-hightlight": {
+        "light": {
+            "value": "rgb(131 149 138)",
+            "ref": "--g-color-private-brand-350-solid"
+        },
+        "dark": {
+            "value": "rgb(111 131 119)",
+            "ref": "--g-color-private-brand-700-solid"
+        }
+    },
+    "--gil-color-object-accent-heavy": {
+        "light": {
+            "value": "rgb(46 68 55)",
+            "ref": "--g-color-private-brand-650-solid"
+        },
+        "dark": {
+            "value": "rgb(43 58 50)",
+            "ref": "--g-color-private-brand-350-solid"
+        }
+    },
+    "--gil-color-shadow-over-object": {
+        "light": {
+            "value": "rgb(46 68 55)",
+            "ref": "--g-color-private-brand-650-solid"
+        },
+        "dark": {
+            "value": "rgb(48 73 57)",
+            "ref": "--g-color-private-brand-500-solid"
+        }
+    },
+    "--gil-color-background-lines": {
+        "light": {
+            "value": "rgb(46 68 55)",
+            "ref": "--g-color-private-brand-650-solid"
+        },
+        "dark": {
+            "value": "rgb(90 113 99)",
+            "ref": "--g-color-private-brand-650-solid"
+        }
+    },
+    "--gil-color-background-shapes": {
+        "light": {
+            "value": "rgb(224 228 226)",
+            "ref": "--g-color-private-brand-100-solid"
+        },
+        "dark": {
+            "value": "rgb(39 44 42)",
+            "ref": "--g-color-private-brand-200-solid"
+        }
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "$schema": "./meta.schema.json",
+    "id": "testtheme",
+    "name": "Testtheme",
+    "author": {
+        "name": "dgaponov",
+        "url": "https://github.com/dgaponov"
+    },
+    "description": {
+        "en": "Hgghhhhh",
+        "ru": "Hgghhhhh"
+    },
+    "tags": [
+        "corporate",
+        "high-contrast"
+    ],
+    "brandColor": "#314E3C"
+}
