@@ -4,11 +4,28 @@
 
 6 themes of the released catalog. Try them in the [gallery on gravity-ui.com](https://gravity-ui.com/themes).
 
+## Use a theme
+
+Install the package and import the CSS of a theme after the UIKit styles. The import of each theme is in the table below.
+
+```sh
+npm install @gravity-ui/themes
+```
+
+```ts
+import '@gravity-ui/uikit/styles/styles.css';
+import '@gravity-ui/themes/css/coffee.css';
+```
+
+The file sets the `--g-*` variables for both the light and the dark theme, so it works with the `ThemeProvider` theme switch. See [Apply a theme](README.md#apply-a-theme) for details.
+
+## Themes
+
 | Theme | Light | Dark | Author | Tags |
 | --- | --- | --- | --- | --- |
-| **[Baseline](themes/baseline.theme.json)**<br>Clean neutral baseline tuned for production-ready interfaces. | <img src="previews/baseline-light.png" width="240" alt="Baseline, light"> | <img src="previews/baseline-dark.png" width="240" alt="Baseline, dark"> | Simon | `minimal` `high-readability` `accessible` |
-| **[Coffee](themes/coffee.theme.json)**<br>Warm cocoa-roast tones for cozy, focused work sessions. | <img src="previews/coffee-light.png" width="240" alt="Coffee, light"> | <img src="previews/coffee-dark.png" width="240" alt="Coffee, dark"> | Allakin | `creative` `modern` |
-| **[Dust Olive](themes/dust-olive.theme.json)**<br>Muted olive palette grounded in earthy, calm aesthetics. | <img src="previews/dust-olive-light.png" width="240" alt="Dust Olive, light"> | <img src="previews/dust-olive-dark.png" width="240" alt="Dust Olive, dark"> | miyako | `minimal` `modern` |
-| **[Orange](themes/orange.theme.json)**<br>Vibrant tangerine accents for high-energy, expressive UIs. | <img src="previews/orange-light.png" width="240" alt="Orange, light"> | <img src="previews/orange-dark.png" width="240" alt="Orange, dark"> | albe | `creative` `high-contrast` |
-| **[Retro Wave Radio](themes/retro-wave-radio.theme.json)**<br>Synthwave neon palette inspired by 80s sci-fi futurism. | <img src="previews/retro-wave-radio-light.png" width="240" alt="Retro Wave Radio, light"> | <img src="previews/retro-wave-radio-dark.png" width="240" alt="Retro Wave Radio, dark"> | Allakin | `creative` `high-contrast` |
-| **[Tea](themes/tea.theme.json)**<br>Soft sage-green palette evoking calm afternoon brews. | <img src="previews/tea-light.png" width="240" alt="Tea, light"> | <img src="previews/tea-dark.png" width="240" alt="Tea, dark"> | Allakin | `minimal` `high-readability` |
+| **[Baseline](themes/baseline.theme.json)**<br>Clean neutral baseline tuned for production-ready interfaces.<br><code>import '@gravity-ui/themes/css/baseline.css';</code> | <img src="previews/baseline-light.png" width="240" alt="Baseline, light"> | <img src="previews/baseline-dark.png" width="240" alt="Baseline, dark"> | Simon | `minimal` `high-readability` `accessible` |
+| **[Coffee](themes/coffee.theme.json)**<br>Warm cocoa-roast tones for cozy, focused work sessions.<br><code>import '@gravity-ui/themes/css/coffee.css';</code> | <img src="previews/coffee-light.png" width="240" alt="Coffee, light"> | <img src="previews/coffee-dark.png" width="240" alt="Coffee, dark"> | Allakin | `creative` `modern` |
+| **[Dust Olive](themes/dust-olive.theme.json)**<br>Muted olive palette grounded in earthy, calm aesthetics.<br><code>import '@gravity-ui/themes/css/dust-olive.css';</code> | <img src="previews/dust-olive-light.png" width="240" alt="Dust Olive, light"> | <img src="previews/dust-olive-dark.png" width="240" alt="Dust Olive, dark"> | miyako | `minimal` `modern` |
+| **[Orange](themes/orange.theme.json)**<br>Vibrant tangerine accents for high-energy, expressive UIs.<br><code>import '@gravity-ui/themes/css/orange.css';</code> | <img src="previews/orange-light.png" width="240" alt="Orange, light"> | <img src="previews/orange-dark.png" width="240" alt="Orange, dark"> | albe | `creative` `high-contrast` |
+| **[Retro Wave Radio](themes/retro-wave-radio.theme.json)**<br>Synthwave neon palette inspired by 80s sci-fi futurism.<br><code>import '@gravity-ui/themes/css/retro-wave-radio.css';</code> | <img src="previews/retro-wave-radio-light.png" width="240" alt="Retro Wave Radio, light"> | <img src="previews/retro-wave-radio-dark.png" width="240" alt="Retro Wave Radio, dark"> | Allakin | `creative` `high-contrast` |
+| **[Tea](themes/tea.theme.json)**<br>Soft sage-green palette evoking calm afternoon brews.<br><code>import '@gravity-ui/themes/css/tea.css';</code> | <img src="previews/tea-light.png" width="240" alt="Tea, light"> | <img src="previews/tea-dark.png" width="240" alt="Tea, dark"> | Allakin | `minimal` `high-readability` |
