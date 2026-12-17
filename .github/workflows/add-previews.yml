@@ -49,6 +49,7 @@ jobs:
           test -n "$artifact" || exit 0
           gh api "$api/actions/artifacts/$artifact/zip" > previews.zip
           echo "id=$id" >> "$GITHUB_OUTPUT"
+          echo "pr=$pr" >> "$GITHUB_OUTPUT"
       - name: Validate only the two expected images
         if: steps.theme.outputs.id
         env:
@@ -70,7 +71,7 @@ jobs:
                   files.append({'path': 'previews/' + name, 'contents': base64.b64encode(image).decode()})
           data = {'branch': {'repositoryNameWithOwner': run['head_repository']['full_name'], 'branchName': run['head_branch']},
                   'expectedHeadOid': run['head_sha'], 'message': {'headline': 'chore: add theme previews'}, 'fileChanges': {'additions': files}}
-          query = 'mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { url } } }'
+          query = 'mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }'
           with open('commit.json', 'w') as f:
               json.dump({'query': query, 'variables': {'input': data}}, f)
           PY
@@ -81,8 +82,40 @@ jobs:
           app-id: ${{ secrets.GRAVITY_UI_APP_ID }}
           private-key: ${{ secrets.GRAVITY_UI_APP_PRIVATE_KEY }}
           permission-contents: write
+          permission-pull-requests: write
       - name: Commit only if the PR head is unchanged
+        id: commit
         if: steps.theme.outputs.id
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
-        run: gh api graphql --input commit.json
+        run: |
+          set -euo pipefail
+          commit=$(gh api graphql --input commit.json --jq .data.createCommitOnBranch.commit.oid)
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+      # The images are addressed by the commit, so the comment keeps showing what was rendered
+      # after the branch changes or is deleted.
+      - name: Show the previews in a PR comment
+        if: steps.commit.outputs.commit
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          THEME: ${{ steps.theme.outputs.id }}
+          PR: ${{ steps.theme.outputs.pr }}
+          COMMIT: ${{ steps.commit.outputs.commit }}
+        run: |
+          set -euo pipefail
+          marker='<!-- theme-previews -->'
+          raw="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/raw/$COMMIT/previews/$THEME"
+          body="$marker
+          Previews of the theme are added to this pull request in $COMMIT.
+
+          | Light | Dark |
+          | --- | --- |
+          | ![Light preview]($raw-light.png) | ![Dark preview]($raw-dark.png) |"
+          api="repos/$GITHUB_REPOSITORY/issues"
+          comment=$(gh api --paginate "$api/$PR/comments" --jq '.[]' | jq -sr --arg marker "$marker" '[.[] | select(.body | startswith($marker))][0].id // empty')
+          if test -n "$comment"; then
+            gh api -X PATCH "$api/comments/$comment" -f "body=$body" --silent
+          else
+            gh api "$api/$PR/comments" -f "body=$body" --silent
+          fi
