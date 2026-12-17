@@ -1,6 +1,6 @@
 {
   "name": "@gravity-ui/themes",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Public Gravity UI themes, validation and pinned preview renderer",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
