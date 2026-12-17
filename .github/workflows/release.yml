@@ -24,3 +24,43 @@ jobs:
           github-token: ${{ steps.generate-token.outputs.token }}
           npm-token: ${{ secrets.GRAVITY_UI_BOT_NPM_TOKEN }}
           node-version: 24
+      # GALLERY.md lists the themes of the released catalog, so it is refreshed in the release
+      # pull request and reaches main together with the release.
+      - name: Find the release pull request
+        id: release-pr
+        env:
+          GH_TOKEN: ${{ steps.generate-token.outputs.token }}
+        run: |
+          set -euo pipefail
+          gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f base=main --jq '
+            [.[] | select(.head.repo.full_name == .base.repo.full_name and (.head.ref | startswith("release-please--")))][0]
+            | select(.) | "branch=\(.head.ref)\nsha=\(.head.sha)"' >> "$GITHUB_OUTPUT"
+      - name: Checkout the release branch
+        if: steps.release-pr.outputs.branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ steps.release-pr.outputs.sha }}
+          path: release-branch
+          persist-credentials: false
+      - name: Update the theme gallery in the release pull request
+        if: steps.release-pr.outputs.branch
+        working-directory: release-branch
+        env:
+          GH_TOKEN: ${{ steps.generate-token.outputs.token }}
+          BRANCH: ${{ steps.release-pr.outputs.branch }}
+          SHA: ${{ steps.release-pr.outputs.sha }}
+        run: |
+          set -euo pipefail
+          node scripts/build-gallery.mjs
+          if git diff --quiet -- GALLERY.md; then
+            exit 0
+          fi
+          jq -n --arg repo "$GITHUB_REPOSITORY" --arg branch "$BRANCH" --arg sha "$SHA" --rawfile gallery GALLERY.md '{
+            query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }",
+            variables: {input: {
+              branch: {repositoryNameWithOwner: $repo, branchName: $branch},
+              expectedHeadOid: $sha,
+              message: {headline: "docs: update the theme gallery"},
+              fileChanges: {additions: [{path: "GALLERY.md", contents: ($gallery | @base64)}]}
+            }}
+          }' | gh api graphql --input -
