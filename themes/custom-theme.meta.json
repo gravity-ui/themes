@@ -1,0 +1,18 @@
+{
+    "$schema": "./meta.schema.json",
+    "id": "custom-theme",
+    "name": "custom theme",
+    "author": {
+        "name": "dgaponov",
+        "url": "https://github.com/dgaponov"
+    },
+    "description": {
+        "en": "super theme",
+        "ru": "super theme"
+    },
+    "tags": [
+        "minimal",
+        "colorful"
+    ],
+    "brandColor": "#FFBE5C"
+}
