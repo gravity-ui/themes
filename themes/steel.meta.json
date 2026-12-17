@@ -1,0 +1,18 @@
+{
+    "$schema": "./meta.schema.json",
+    "id": "steel",
+    "name": "Steel",
+    "author": {
+        "name": "Danil",
+        "url": "https://github.com/kainlighty"
+    },
+    "description": {
+        "en": "A minimalist theme with graphite accents, soft rounded corners, and a balanced palette for everyday work.",
+        "ru": "Минималистичная тема с графитовыми акцентами, мягкими скруглениями и сбалансированной палитрой для комфортной работы."
+    },
+    "tags": [
+        "minimal",
+        "high-contrast"
+    ],
+    "brandColor": "#2F3540"
+}
