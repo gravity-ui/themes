@@ -1,0 +1,15 @@
+{
+    "$schema": "./meta.schema.json",
+    "id": "good-theme-yeah",
+    "name": "good-theme-yeah",
+    "author": {
+        "name": "WeblateGravity",
+        "url": "https://github.com/WeblateGravity"
+    },
+    "description": {
+        "en": "qrwqwr",
+        "ru": "qwrwqrqwr"
+    },
+    "tags": [],
+    "brandColor": "#CBFF5C"
+}
