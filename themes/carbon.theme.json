@@ -18,17 +18,14 @@
     "--g-text-body-short-font-size": {
         "value": "14px"
     },
-    "--g-text-body-short-line-height": {
-        "value": "18px"
-    },
     "--g-text-body-1-font-size": {
         "value": "14px"
     },
     "--g-text-body-2-font-size": {
-        "value": "14px"
+        "value": "16px"
     },
     "--g-text-body-3-font-size": {
-        "value": "16px"
+        "value": "18px"
     },
     "--g-text-caption-1-font-size": {
         "value": "11px"
@@ -43,191 +40,7 @@
         "value": "16px"
     },
     "--g-text-subheader-3-font-size": {
-        "value": "16px"
-    },
-    "--g-color-private-white-20": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.02)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.02)"
-        }
-    },
-    "--g-color-private-white-50": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.05)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.05)"
-        }
-    },
-    "--g-color-private-white-70": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.07)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.07)"
-        }
-    },
-    "--g-color-private-white-100": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.1)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.1)"
-        }
-    },
-    "--g-color-private-white-150": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.15)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.15)"
-        }
-    },
-    "--g-color-private-white-200": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.2)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.2)"
-        }
-    },
-    "--g-color-private-white-250": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.25)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.25)"
-        }
-    },
-    "--g-color-private-white-300": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.3)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.3)"
-        }
-    },
-    "--g-color-private-white-350": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.35)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.35)"
-        }
-    },
-    "--g-color-private-white-400": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.4)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.4)"
-        }
-    },
-    "--g-color-private-white-450": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.45)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.45)"
-        }
-    },
-    "--g-color-private-white-500": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.5)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.5)"
-        }
-    },
-    "--g-color-private-white-550": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.55)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.55)"
-        }
-    },
-    "--g-color-private-white-600": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.6)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.6)"
-        }
-    },
-    "--g-color-private-white-650": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.65)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.65)"
-        }
-    },
-    "--g-color-private-white-700": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.7)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.7)"
-        }
-    },
-    "--g-color-private-white-750": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.75)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.75)"
-        }
-    },
-    "--g-color-private-white-800": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.8)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.8)"
-        }
-    },
-    "--g-color-private-white-850": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.85)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.85)"
-        }
-    },
-    "--g-color-private-white-900": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.9)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.9)"
-        }
-    },
-    "--g-color-private-white-950": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.95)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.95)"
-        }
-    },
-    "--g-color-private-white-1000-solid": {
-        "light": {
-            "value": "rgb(255 255 255)"
-        },
-        "dark": {
-            "value": "rgb(255 255 255)"
-        }
-    },
-    "--g-color-private-white-950-solid": {
-        "light": {
-            "value": "rgb(255 255 255)"
-        },
-        "dark": {
-            "value": "rgb(244 244 244)"
-        }
+        "value": "18px"
     },
     "--g-color-private-white-900-solid": {
         "light": {
@@ -395,182 +208,6 @@
         },
         "dark": {
             "value": "rgb(66 66 69 / 0.95)"
-        }
-    },
-    "--g-color-private-black-20": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.02)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.02)"
-        }
-    },
-    "--g-color-private-black-50": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.05)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.05)"
-        }
-    },
-    "--g-color-private-black-70": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.07)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.07)"
-        }
-    },
-    "--g-color-private-black-100": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.1)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.1)"
-        }
-    },
-    "--g-color-private-black-150": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.15)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.15)"
-        }
-    },
-    "--g-color-private-black-200": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.2)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.2)"
-        }
-    },
-    "--g-color-private-black-250": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.25)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.25)"
-        }
-    },
-    "--g-color-private-black-300": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.3)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.3)"
-        }
-    },
-    "--g-color-private-black-350": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.35)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.35)"
-        }
-    },
-    "--g-color-private-black-400": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.4)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.4)"
-        }
-    },
-    "--g-color-private-black-450": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.45)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.45)"
-        }
-    },
-    "--g-color-private-black-500": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.5)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.5)"
-        }
-    },
-    "--g-color-private-black-550": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.55)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.55)"
-        }
-    },
-    "--g-color-private-black-600": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.6)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.6)"
-        }
-    },
-    "--g-color-private-black-650": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.65)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.65)"
-        }
-    },
-    "--g-color-private-black-700": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.7)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.7)"
-        }
-    },
-    "--g-color-private-black-750": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.75)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.75)"
-        }
-    },
-    "--g-color-private-black-800": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.8)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.8)"
-        }
-    },
-    "--g-color-private-black-850": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.85)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.85)"
-        }
-    },
-    "--g-color-private-black-900": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.9)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.9)"
-        }
-    },
-    "--g-color-private-black-950": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.95)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.95)"
-        }
-    },
-    "--g-color-private-black-1000-solid": {
-        "light": {
-            "value": "rgb(0 0 0)"
-        },
-        "dark": {
-            "value": "rgb(0 0 0)"
         }
     },
     "--g-color-private-black-950-solid": {
@@ -1981,102 +1618,6 @@
             "value": "rgb(38 43 58)"
         }
     },
-    "--g-color-private-cool-grey-50": {
-        "light": {
-            "value": "rgb(107 132 153 / 0.1)"
-        },
-        "dark": {
-            "value": "rgb(96 128 156 / 0.1)"
-        }
-    },
-    "--g-color-private-cool-grey-100": {
-        "light": {
-            "value": "rgb(107 132 153 / 0.15)"
-        },
-        "dark": {
-            "value": "rgb(96 128 156 / 0.15)"
-        }
-    },
-    "--g-color-private-cool-grey-150": {
-        "light": {
-            "value": "rgb(107 132 153 / 0.2)"
-        },
-        "dark": {
-            "value": "rgb(96 128 156 / 0.2)"
-        }
-    },
-    "--g-color-private-cool-grey-200": {
-        "light": {
-            "value": "rgb(107 132 153 / 0.3)"
-        },
-        "dark": {
-            "value": "rgb(96 128 156 / 0.3)"
-        }
-    },
-    "--g-color-private-cool-grey-250": {
-        "light": {
-            "value": "rgb(107 132 153 / 0.4)"
-        },
-        "dark": {
-            "value": "rgb(96 128 156 / 0.4)"
-        }
-    },
-    "--g-color-private-cool-grey-300": {
-        "light": {
-            "value": "rgb(107 132 153 / 0.5)"
-        },
-        "dark": {
-            "value": "rgb(96 128 156 / 0.5)"
-        }
-    },
-    "--g-color-private-cool-grey-350": {
-        "light": {
-            "value": "rgb(107 132 153 / 0.6)"
-        },
-        "dark": {
-            "value": "rgb(96 128 156 / 0.6)"
-        }
-    },
-    "--g-color-private-cool-grey-400": {
-        "light": {
-            "value": "rgb(107 132 153 / 0.7)"
-        },
-        "dark": {
-            "value": "rgb(96 128 156 / 0.7)"
-        }
-    },
-    "--g-color-private-cool-grey-450": {
-        "light": {
-            "value": "rgb(107 132 153 / 0.8)"
-        },
-        "dark": {
-            "value": "rgb(96 128 156 / 0.8)"
-        }
-    },
-    "--g-color-private-cool-grey-500": {
-        "light": {
-            "value": "rgb(107 132 153 / 0.9)"
-        },
-        "dark": {
-            "value": "rgb(96 128 156 / 0.9)"
-        }
-    },
-    "--g-color-private-cool-grey-550": {
-        "light": {
-            "value": "rgb(107 132 153)"
-        },
-        "dark": {
-            "value": "rgb(96 128 156)"
-        }
-    },
-    "--g-color-private-cool-grey-550-solid": {
-        "light": {
-            "value": "rgb(107 132 153)"
-        },
-        "dark": {
-            "value": "rgb(96 128 156)"
-        }
-    },
     "--g-color-private-cool-grey-1000-solid": {
         "light": {
             "value": "rgb(44 48 54)"
@@ -3243,7 +2784,7 @@
     },
     "--g-color-text-brand-contrast": {
         "light": {
-            "value": "rgb(255 255 255)",
+            "value": "rgb(255, 255, 255)",
             "ref": "--g-color-private-white-1000-solid"
         },
         "dark": {
@@ -3417,18 +2958,18 @@
             "ref": "--g-color-private-graphite-550-solid"
         },
         "dark": {
-            "value": "rgb(255 255 255)",
+            "value": "rgb(255, 255, 255)",
             "ref": "--g-color-private-white-1000-solid"
         }
     },
     "--g-color-text-complementary": {
         "light": {
-            "value": "rgb(0 0 0 / 0.7)",
-            "ref": "--g-color-private-black-700"
+            "value": "rgb(77 78 83)",
+            "ref": "--g-color-private-grey-900-solid"
         },
         "dark": {
-            "value": "rgb(255 255 255 / 0.7)",
-            "ref": "--g-color-private-white-700"
+            "value": "rgb(208 209 215)",
+            "ref": "--g-color-private-grey-750-solid"
         }
     },
     "--g-color-text-secondary": {
@@ -3463,12 +3004,12 @@
     },
     "--g-color-text-dark-complementary": {
         "light": {
-            "value": "rgb(0 0 0 / 0.7)",
-            "ref": "--g-color-private-black-700"
+            "value": "rgb(77 78 83)",
+            "ref": "--g-color-private-grey-900-solid"
         },
         "dark": {
-            "value": "rgb(0 0 0 / 0.7)",
-            "ref": "--g-color-private-black-700"
+            "value": "rgb(63 63 67)",
+            "ref": "--g-color-private-grey-150-solid"
         }
     },
     "--g-color-text-dark-secondary": {
@@ -3493,22 +3034,22 @@
     },
     "--g-color-text-light-primary": {
         "light": {
-            "value": "rgb(255 255 255)",
+            "value": "rgb(255, 255, 255)",
             "ref": "--g-color-private-white-1000-solid"
         },
         "dark": {
-            "value": "rgb(255 255 255)",
+            "value": "rgb(255, 255, 255)",
             "ref": "--g-color-private-white-1000-solid"
         }
     },
     "--g-color-text-light-complementary": {
         "light": {
-            "value": "rgb(255 255 255 / 0.7)",
-            "ref": "--g-color-private-white-700"
+            "value": "rgb(201 203 209)",
+            "ref": "--g-color-private-grey-400-solid"
         },
         "dark": {
-            "value": "rgb(255 255 255 / 0.7)",
-            "ref": "--g-color-private-white-700"
+            "value": "rgb(208 209 215)",
+            "ref": "--g-color-private-grey-750-solid"
         }
     },
     "--g-color-text-light-secondary": {
@@ -3533,7 +3074,7 @@
     },
     "--g-color-text-inverted-primary": {
         "light": {
-            "value": "rgb(255 255 255)",
+            "value": "rgb(255, 255, 255)",
             "ref": "--g-color-private-white-1000-solid"
         },
         "dark": {
@@ -3543,12 +3084,12 @@
     },
     "--g-color-text-inverted-complementary": {
         "light": {
-            "value": "rgb(255 255 255 / 0.7)",
-            "ref": "--g-color-private-white-700"
+            "value": "rgb(201 203 209)",
+            "ref": "--g-color-private-grey-400-solid"
         },
         "dark": {
-            "value": "rgb(0 0 0 / 0.7)",
-            "ref": "--g-color-private-black-700"
+            "value": "rgb(63 63 67)",
+            "ref": "--g-color-private-grey-150-solid"
         }
     },
     "--g-color-text-inverted-secondary": {
@@ -3701,12 +3242,12 @@
     },
     "--g-color-base-simple-hover-solid": {
         "light": {
-            "value": "rgb(243 244 245)",
-            "ref": "--g-color-private-black-20-solid"
+            "value": "rgb(235 236 238)",
+            "ref": "--g-color-private-grey-150-solid"
         },
         "dark": {
-            "value": "rgb(55 56 59)",
-            "ref": "--g-color-private-grey-100-solid"
+            "value": "rgb(63 63 67)",
+            "ref": "--g-color-private-grey-150-solid"
         }
     },
     "--g-color-base-info-light": {
@@ -4069,44 +3610,14 @@
             "ref": "--g-color-private-grey-650-solid"
         }
     },
-    "--g-color-base-misc-light": {
-        "light": {
-            "value": "rgb(107 132 153 / 0.15)",
-            "ref": "--g-color-private-cool-grey-100"
-        },
-        "dark": {
-            "value": "rgb(96 128 156 / 0.2)",
-            "ref": "--g-color-private-cool-grey-150"
-        }
-    },
     "--g-color-base-misc-light-hover": {
         "light": {
-            "value": "rgb(107 132 153 / 0.2)",
+            "value": "rgba(107, 132, 153, 0.2)",
             "ref": "--g-color-private-cool-grey-150"
         },
         "dark": {
-            "value": "rgb(96 128 156 / 0.3)",
+            "value": "rgba(96, 128, 156, 0.3)",
             "ref": "--g-color-private-cool-grey-200"
-        }
-    },
-    "--g-color-base-misc-medium": {
-        "light": {
-            "value": "rgb(107 132 153 / 0.3)",
-            "ref": "--g-color-private-cool-grey-200"
-        },
-        "dark": {
-            "value": "rgb(96 128 156 / 0.5)",
-            "ref": "--g-color-private-cool-grey-300"
-        }
-    },
-    "--g-color-base-misc-medium-hover": {
-        "light": {
-            "value": "rgb(107 132 153 / 0.5)",
-            "ref": "--g-color-private-cool-grey-300"
-        },
-        "dark": {
-            "value": "rgb(96 128 156 / 0.7)",
-            "ref": "--g-color-private-cool-grey-400"
         }
     },
     "--g-color-base-misc-heavy": {
@@ -4129,170 +3640,10 @@
             "ref": "--g-color-private-cool-grey-700-solid"
         }
     },
-    "--g-color-base-contrast": {
-        "light": {
-            "value": "rgb(0 0 0)",
-            "ref": "--g-color-private-black-1000-solid"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.85)",
-            "ref": "--g-color-private-white-850"
-        }
-    },
-    "--g-color-base-contrast-hover": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.75)",
-            "ref": "--g-color-private-black-750"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.7)",
-            "ref": "--g-color-private-white-700"
-        }
-    },
-    "--g-color-base-contrast-simple-hover": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.05)",
-            "ref": "--g-color-private-black-50"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.15)",
-            "ref": "--g-color-private-white-150"
-        }
-    },
-    "--g-color-base-contrast-accent-disabled": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.07)",
-            "ref": "--g-color-private-black-70"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.07)",
-            "ref": "--g-color-private-white-70"
-        }
-    },
-    "--g-color-base-contrast-inverted": {
-        "light": {
-            "value": "rgb(255 255 255)",
-            "ref": "--g-color-private-white-1000-solid"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.85)",
-            "ref": "--g-color-private-black-850"
-        }
-    },
-    "--g-color-base-contrast-inverted-hover": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.85)",
-            "ref": "--g-color-private-white-850"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.7)",
-            "ref": "--g-color-private-black-700"
-        }
-    },
-    "--g-color-base-contrast-inverted-simple-hover": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.15)",
-            "ref": "--g-color-private-white-150"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.05)",
-            "ref": "--g-color-private-black-50"
-        }
-    },
-    "--g-color-base-contrast-inverted-accent-disabled": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.07)",
-            "ref": "--g-color-private-white-70"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.07)",
-            "ref": "--g-color-private-black-70"
-        }
-    },
-    "--g-color-base-contrast-light": {
-        "light": {
-            "value": "rgb(255 255 255)",
-            "ref": "--g-color-private-white-1000-solid"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.85)",
-            "ref": "--g-color-private-white-850"
-        }
-    },
-    "--g-color-base-contrast-light-hover": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.85)",
-            "ref": "--g-color-private-white-850"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.7)",
-            "ref": "--g-color-private-white-700"
-        }
-    },
-    "--g-color-base-contrast-light-simple-hover": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.15)",
-            "ref": "--g-color-private-white-150"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.15)",
-            "ref": "--g-color-private-white-150"
-        }
-    },
-    "--g-color-base-contrast-light-accent-disabled": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.07)",
-            "ref": "--g-color-private-white-70"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.07)",
-            "ref": "--g-color-private-white-70"
-        }
-    },
-    "--g-color-base-contrast-dark": {
-        "light": {
-            "value": "rgb(0 0 0)",
-            "ref": "--g-color-private-black-1000-solid"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.85)",
-            "ref": "--g-color-private-black-850"
-        }
-    },
-    "--g-color-base-contrast-dark-hover": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.75)",
-            "ref": "--g-color-private-black-750"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.7)",
-            "ref": "--g-color-private-black-700"
-        }
-    },
-    "--g-color-base-contrast-dark-simple-hover": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.05)",
-            "ref": "--g-color-private-black-50"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.05)",
-            "ref": "--g-color-private-black-50"
-        }
-    },
-    "--g-color-base-contrast-dark-accent-disabled": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.07)",
-            "ref": "--g-color-private-black-70"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.07)",
-            "ref": "--g-color-private-black-70"
-        }
-    },
     "--g-color-base-float": {
         "light": {
-            "value": "rgb(255 255 255)",
-            "ref": "--g-color-private-white-1000-solid"
+            "value": "rgb(249 250 251)",
+            "ref": "--g-color-private-white-150-solid"
         },
         "dark": {
             "value": "rgb(63 63 67)",
@@ -4331,7 +3682,7 @@
     },
     "--g-color-base-float-accent": {
         "light": {
-            "value": "rgb(255 255 255)",
+            "value": "rgb(255, 255, 255)",
             "ref": "--g-color-private-white-1000-solid"
         },
         "dark": {
@@ -4361,7 +3712,7 @@
     },
     "--g-color-base-modal": {
         "light": {
-            "value": "rgb(255 255 255)",
+            "value": "rgb(255, 255, 255)",
             "ref": "--g-color-private-white-1000-solid"
         },
         "dark": {
@@ -4427,46 +3778,6 @@
         "dark": {
             "value": "rgb(77 78 83)",
             "ref": "--g-color-private-grey-200-solid"
-        }
-    },
-    "--g-color-line-contrast": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.1)",
-            "ref": "--g-color-private-black-100"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.25)",
-            "ref": "--g-color-private-white-250"
-        }
-    },
-    "--g-color-line-contrast-inverted": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.25)",
-            "ref": "--g-color-private-white-250"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.1)",
-            "ref": "--g-color-private-black-100"
-        }
-    },
-    "--g-color-line-contrast-light": {
-        "light": {
-            "value": "rgb(255 255 255 / 0.25)",
-            "ref": "--g-color-private-white-250"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.25)",
-            "ref": "--g-color-private-white-250"
-        }
-    },
-    "--g-color-line-contrast-dark": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.1)",
-            "ref": "--g-color-private-black-100"
-        },
-        "dark": {
-            "value": "rgb(0 0 0 / 0.1)",
-            "ref": "--g-color-private-black-100"
         }
     },
     "--g-color-line-brand": {
@@ -4549,104 +3860,64 @@
             "ref": "--g-color-private-purple-650-solid"
         }
     },
-    "--g-color-line-misc": {
-        "light": {
-            "value": "rgb(107 132 153 / 0.8)",
-            "ref": "--g-color-private-cool-grey-450"
-        },
-        "dark": {
-            "value": "rgb(96 128 156 / 0.8)",
-            "ref": "--g-color-private-cool-grey-450"
-        }
-    },
     "--g-color-sfx-veil": {
         "light": {
-            "value": "rgb(0 0 0 / 0.6)",
+            "value": "rgba(0, 0, 0, 0.6)",
             "ref": "--g-color-private-black-600"
         },
         "dark": {
-            "value": "rgb(0 0 0 / 0.7)",
+            "value": "rgba(0, 0, 0, 0.7)",
             "ref": "--g-color-private-black-700"
         }
     },
     "--g-color-sfx-shadow": {
         "light": {
-            "value": "rgb(0 0 0 / 0.1)",
+            "value": "rgba(0, 0, 0, 0.1)",
             "ref": "--g-color-private-black-100"
         },
         "dark": {
-            "value": "rgb(0 0 0 / 0.4)",
+            "value": "rgba(0, 0, 0, 0.4)",
             "ref": "--g-color-private-black-400"
         }
     },
     "--g-color-sfx-shadow-heavy": {
         "light": {
-            "value": "rgb(0 0 0 / 0.2)",
+            "value": "rgba(0, 0, 0, 0.2)",
             "ref": "--g-color-private-black-200"
         },
         "dark": {
-            "value": "rgb(0 0 0 / 0.6)",
+            "value": "rgba(0, 0, 0, 0.6)",
             "ref": "--g-color-private-black-600"
         }
     },
     "--g-color-sfx-shadow-light": {
         "light": {
-            "value": "rgb(0 0 0 / 0.05)",
+            "value": "rgba(0, 0, 0, 0.05)",
             "ref": "--g-color-private-black-50"
         },
         "dark": {
-            "value": "rgb(0 0 0 / 0.3)",
+            "value": "rgba(0, 0, 0, 0.3)",
             "ref": "--g-color-private-black-300"
         }
     },
     "--g-color-sfx-fade": {
         "light": {
-            "value": "rgb(255 255 255 / 0.3)",
+            "value": "rgba(255, 255, 255, 0.3)",
             "ref": "--g-color-private-white-300"
         },
         "dark": {
-            "value": "rgb(0 0 0 / 0.3)",
+            "value": "rgba(0, 0, 0, 0.3)",
             "ref": "--g-color-private-black-300"
         }
     },
     "--g-color-scroll-track": {
         "light": {
-            "value": "rgb(255 255 255)",
+            "value": "rgb(255, 255, 255)",
             "ref": "--g-color-private-white-1000-solid"
         },
         "dark": {
             "value": "rgb(48 48 52)",
             "ref": "--g-color-private-grey-50-solid"
-        }
-    },
-    "--g-color-scroll-handle": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.1)",
-            "ref": "--g-color-private-black-100"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.15)",
-            "ref": "--g-color-private-white-150"
-        }
-    },
-    "--g-color-scroll-handle-hover": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.15)",
-            "ref": "--g-color-private-black-150"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.25)",
-            "ref": "--g-color-private-white-250"
-        }
-    },
-    "--g-color-scroll-corner": {
-        "light": {
-            "value": "rgb(0 0 0 / 0.1)",
-            "ref": "--g-color-private-black-100"
-        },
-        "dark": {
-            "value": "rgb(255 255 255 / 0.15)",
-            "ref": "--g-color-private-white-150"
         }
     },
     "--g-color-infographics-axis": {
@@ -4661,7 +3932,7 @@
     },
     "--g-color-infographics-tooltip-bg": {
         "light": {
-            "value": "rgb(255 255 255 / 0.95)",
+            "value": "rgba(255, 255, 255, 0.95)",
             "ref": "--g-color-private-white-950"
         },
         "dark": {
@@ -4697,16 +3968,6 @@
         "dark": {
             "value": "rgb(147 150 156)",
             "ref": "--g-color-private-brand-350-solid"
-        }
-    },
-    "--gil-color-object-accent-light": {
-        "light": {
-            "value": "rgb(255 255 255)",
-            "ref": "--g-color-private-white-1000-solid"
-        },
-        "dark": {
-            "value": "rgb(255 255 255)",
-            "ref": "--g-color-private-white-1000-solid"
         }
     },
     "--gil-color-object-danger": {
