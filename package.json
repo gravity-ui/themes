@@ -14,6 +14,7 @@
     "prebuild": "node -e \"require('node:fs').rmSync('dist', {recursive: true, force: true})\"",
     "build:lib": "node scripts/build-uikit-colors.mjs && node scripts/build-themer-types.mjs && tsc",
     "build": "npm run build:lib && node scripts/build-catalog.mjs",
+    "gallery": "node scripts/build-gallery.mjs",
     "render:build": "next build renderer",
     "render:start": "next start renderer -p 3010",
     "test:unit": "node --test test/*.test.mjs",

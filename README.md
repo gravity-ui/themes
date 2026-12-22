@@ -2,6 +2,10 @@
 
 A public catalog of [Gravity UI](https://gravity-ui.com) themes with metadata, validated Themer JSON and light/dark previews. The package also provides shared submission validation, import normalization and a built-in font registry.
 
+## Themes
+
+All themes with previews and the import of each one are listed in **[GALLERY.md](GALLERY.md)**. You can also try them in the [gallery on gravity-ui.com](https://gravity-ui.com/themes).
+
 ## Installation
 
 ```sh
@@ -12,7 +16,7 @@ npm install @gravity-ui/themes
 
 ### Apply a theme
 
-Import the CSS of a theme after the UIKit styles. The id of a theme is its file name in `themes/`, for example `coffee`.
+Import the CSS of a theme after the UIKit styles. The id of a theme is its file name in `themes/`, for example `coffee`. [GALLERY.md](GALLERY.md) has the import of every theme.
 
 ```ts
 import '@gravity-ui/uikit/styles/styles.css';
@@ -111,7 +115,7 @@ The submission form offers five tags. The catalog also supports accessible, crea
 
 ## Releases
 
-[`release.yml`](.github/workflows/release.yml) runs [gravity-ui/release-action](https://github.com/gravity-ui/release-action) on pushes to `main`. The action installs dependencies, runs `npm test`, and uses Conventional Commits to prepare a version/changelog release pull request. Merging that release pull request creates the GitHub release and publishes the public npm version. Ordinary feature pushes do not each publish a version.
+[`release.yml`](.github/workflows/release.yml) runs [gravity-ui/release-action](https://github.com/gravity-ui/release-action) on pushes to `main`. The action installs dependencies, runs `npm test`, and uses Conventional Commits to prepare a version/changelog release pull request. Merging that release pull request creates the GitHub release and publishes the public npm version. Ordinary feature pushes do not each publish a version. The same workflow regenerates [GALLERY.md](GALLERY.md) with `npm run gallery` and commits it to the open release pull request, so the file lists the themes of the released catalog; do not edit it by hand or in a theme pull request.
 
 Repository maintainers configure `GRAVITY_UI_APP_ID`, `GRAVITY_UI_APP_PRIVATE_KEY` and `GRAVITY_UI_BOT_NPM_TOKEN` as GitHub Actions secrets. Keep them out of source files and submission inputs. Release approval and merge remain maintainer actions.
 
