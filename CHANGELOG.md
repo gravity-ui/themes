@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.2.0](https://github.com/gravity-ui/themes/compare/v1.1.0...v1.2.0) (2026-12-22)
+
+
+### Features
+
+* **themes:** add carbon theme ([7a32f17](https://github.com/gravity-ui/themes/commit/7a32f17b85cc369013f9dc3578c2d7dc0d9403b0))
+
+
+### Bug Fixes
+
+* **themes:** link Carbon semantic colors to generated private palettes ([a3be60e](https://github.com/gravity-ui/themes/commit/a3be60e5ce0e5306a20a167dd7a717715c433524))
+* **themes:** refine Carbon typography and surface colors ([d3b7e88](https://github.com/gravity-ui/themes/commit/d3b7e883961239ab13e8caf85261349c50ef506c))
+
 ## [1.1.0](https://github.com/gravity-ui/themes/compare/v1.0.0...v1.1.0) (2026-12-17)
 
 
